@@ -9,6 +9,7 @@ import FooterLink from "../components/FooterLink.astro";
 import MadeInGermany from "../components/MadeInGermany.astro";
 import Nav from "../components/Nav.astro";
 import NavLink from "../components/NavLink.astro";
+import ProductCard from "../components/ProductCard.astro";
 import ReferenceCard from "../components/ReferenceCard.astro";
 import VideoCard from "../components/VideoCard.astro";
 import SearchButton from "../components/SearchButton.astro";
@@ -133,6 +134,31 @@ const buttonSizes = ["large", "small"] as const;
 				</ul>
 			</section>
 			<section class="mt-16">
+				<h2 class="font-heading text-3xl">Product card</h2>
+				<ul class="mt-8 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+					<li class="flex">
+						<ProductCard
+							title="RolTop M10-868"
+							productType="Redőnymotor"
+							description="Rádióvevős redőnymotor 20 kg-os palástig, kétirányú akadályérzékeléssel."
+							href="#"
+							image={{ src: "/home/hotspot-temposon.jpg", alt: "Fehér TempoSon 868 kézi távirányító" }}
+							class="w-full"
+						/>
+					</li>
+					<li class="flex">
+						<ProductCard
+							title="JA09SOFT"
+							productType="Zsalúziamotor"
+							description="Zsalúziamotor akár 12 m²-es felülethez."
+							href="#"
+							image={{ src: "/home/hotspot-temposon.jpg", alt: "Fehér TempoSon 868 kézi távirányító" }}
+							class="w-full"
+						/>
+					</li>
+				</ul>
+			</section>
+			<section class="mt-16">
 				<h2 class="font-heading text-3xl">Video card</h2>
 					<ul class="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2">
 						<li>
@@ -147,22 +173,11 @@ const buttonSizes = ["large", "small"] as const;
 						</li>
 					</ul>
 				</section>
-				<section class="mt-16">
-					<h2 class="font-heading text-3xl">Nav link</h2>
-				<ul class="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2">
-					<li>
-						<div class="rounded-2xl bg-surface-muted p-6 text-text">
-							<NavLink href="#">Motorok</NavLink>
-						</div>
-						<p class="mt-2 text-sm">Light background</p>
-					</li>
-					<li>
-						<div class="rounded-2xl bg-surface-dark p-6 text-text-inverse">
-							<NavLink href="#">Motorok</NavLink>
-						</div>
-						<p class="mt-2 text-sm">Dark background</p>
-					</li>
-				</ul>
+			<section class="mt-16">
+				<h2 class="font-heading text-3xl">Nav link</h2>
+				<div class="mt-8 rounded-2xl bg-surface-dark p-6 text-text-inverse">
+					<NavLink href="#">Motorok</NavLink>
+				</div>
 			</section>
 			<section class="mt-16">
 				<h2 class="font-heading text-3xl">Search button</h2>

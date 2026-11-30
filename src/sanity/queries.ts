@@ -41,6 +41,29 @@ export const getReferenceSlugs = () =>
 		`*[_type == "projectReference" && defined(slug.current)]{ "slug": slug.current, title }`,
 	);
 
+export type ProductSummary = {
+	_id: string;
+	title: string;
+	slug: string;
+	productType: string;
+	shortDescription: string;
+	image: { alt?: string; asset: { _ref: string; _type: "reference" } };
+};
+
+// Every product of one category ("Kategória" field); the order does not matter yet.
+export const getProductsByCategory = (category: "motors" | "controls") =>
+	sanityClient.fetch<ProductSummary[]>(
+		`*[_type == "product" && category == $category && defined(slug.current) && defined(image.asset)]{
+			_id,
+			title,
+			"slug": slug.current,
+			productType,
+			shortDescription,
+			image
+		}`,
+		{ category },
+	);
+
 export const getProductSlugs = () =>
 	sanityClient.fetch<{ slug: string; title: string }[]>(
 		`*[_type == "product" && defined(slug.current)]{ "slug": slug.current, title }`,

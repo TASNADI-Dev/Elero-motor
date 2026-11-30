@@ -1,0 +1,46 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Button from "./Button.astro";
+
+type Props = Omit<HTMLAttributes<"article">, "title"> & {
+	title: string;
+	productType: string;
+	description: string;
+	href: string;
+	image: { src: string; alt?: string };
+};
+
+const { title, productType, description, href, image, class: className, ...rest } = Astro.props;
+---
+
+<article
+	class:list={[
+		"group/card relative flex cursor-pointer flex-col rounded-[20px] bg-surface-muted p-2 transition-shadow duration-300 has-[a:focus-visible]:shadow-[0_0_0_2px_var(--color-surface),0_0_0_5px_var(--color-primary)] motion-reduce:transition-none",
+		className,
+	]}
+	{...rest}
+>
+	<div class="aspect-square overflow-hidden rounded-[14px] bg-surface">
+		<img
+			src={image.src}
+			alt={image.alt || title}
+			loading="lazy"
+			class="size-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-108 group-has-[a:focus-visible]/card:scale-108 motion-reduce:transition-none motion-reduce:group-hover/card:scale-100 motion-reduce:group-has-[a:focus-visible]/card:scale-100"
+		/>
+	</div>
+
+	<div class="flex flex-1 flex-col gap-1.5 px-4 pt-5 pb-4">
+		<p class="text-[0.8125rem]/[1.125rem] font-medium text-text-muted">{productType}</p>
+		<h3 class="font-heading text-[1.375rem]/7 font-medium text-text">{title}</h3>
+		<p class="mb-4 text-[0.9375rem]/6 text-text-body">{description}</p>
+		<!-- The link is the only anchor: its ::after stretches over the whole card, and hovering it drives the link underline. -->
+		<Button
+			variant="link"
+			href={href}
+			aria-label={`Megnézem: ${title}`}
+			class="mt-auto self-start after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:outline-none"
+		>
+			Megnézem
+		</Button>
+	</div>
+</article>
