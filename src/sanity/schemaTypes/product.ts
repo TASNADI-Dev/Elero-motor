@@ -65,6 +65,22 @@ export const product = defineType({
 			validation: (rule) => rule.required().error('A termékkép feltöltése kötelező.'),
 		}),
 		defineField({
+			name: 'gallery',
+			title: 'További képek',
+			type: 'array',
+			description: 'Több kép a termék részletoldalához (pl. különböző nézetek, szerelési helyzetek), a megjelenítés sorrendjében. A főkép külön, fent adható meg.',
+			of: [
+				defineArrayMember({
+					type: 'image',
+					name: 'galleryImage',
+					title: 'Kép',
+					options: { hotspot: true },
+					fields: [altTextField],
+				}),
+			],
+			options: { layout: 'grid' },
+		}),
+		defineField({
 			name: 'shortDescription',
 			title: 'Rövid leírás',
 			type: 'text',

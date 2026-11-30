@@ -1,8 +1,102 @@
 ---
 import Base from "../layouts/Base.astro";
+import Badge from "../components/Badge.astro";
+import Button from "../components/Button.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+import MadeInGermany from "../components/MadeInGermany.astro";
+import ProductCard from "../components/ProductCard.astro";
 import { routes } from "../routes";
+import { imageUrl } from "../sanity/image";
+import { getProductsByCategory } from "../sanity/queries";
+
+const products = await getProductsByCategory("controls");
 ---
 
 <Base title={routes.controls.title}>
-	<main></main>
+	<main>
+		<!-- At least 80svh tall, but never taller than 47.5rem (760px) unless the content itself needs more room. -->
+		<section class="relative isolate flex min-h-[min(80svh,47.5rem)] flex-col justify-end overflow-hidden bg-surface-dark text-text-inverse">
+			<div class="absolute inset-0 -z-10">
+				<img
+					src="/global/controls-wall-switch.webp"
+					width="1586"
+					height="992"
+					alt="Fali vezérlő egy világos falon az üvegfal mellett"
+					fetchpriority="high"
+					class="size-full animate-load-settle object-cover object-[75%_center] motion-reduce:animate-none"
+				/>
+				<div
+					class="absolute inset-0 bg-[linear-gradient(65deg,color-mix(in_srgb,var(--color-surface-dark)_92%,transparent)_46.8%,color-mix(in_srgb,var(--color-surface-dark)_55%,transparent)_66.8%,transparent_83.4%)] max-md:bg-none max-md:bg-surface-dark/80"
+				>
+				</div>
+			</div>
+
+			<div class="mx-auto flex w-full max-w-content flex-col px-4 pt-32 pb-24 sm:px-6">
+				<div class="flex flex-col gap-10">
+					<div class="flex flex-col gap-6">
+						<h1 class="font-heading text-[5.5rem]/23 font-medium tracking-[-0.02em] max-lg:text-[4rem]/17 max-sm:text-[2.5rem]/11">
+							<span class="block animate-load-rise [animation-delay:150ms] motion-reduce:animate-none">Egy érintéssel</span>
+							<span class="block animate-load-rise [animation-delay:280ms] motion-reduce:animate-none">az egész otthon.</span>
+						</h1>
+						<p
+							class="max-w-140 animate-load-rise text-xl/7.5 font-bold text-text-inverse-muted [animation-delay:450ms] motion-reduce:animate-none"
+						>
+							<span class="block">Fali kapcsolók, távirányítók és érzékelők,</span>
+							<span class="block">amelyek helyetted mozgatják az árnyékolót.</span>
+						</p>
+					</div>
+
+					<div
+						class="flex items-center gap-6 animate-load-rise [animation-delay:600ms] motion-reduce:animate-none max-sm:flex-col max-sm:items-start"
+					>
+						<Button href={routes.contact.path} class="shrink-0">Kapcsolatfelvétel</Button>
+						<div class="h-11 w-px shrink-0 bg-border-inverse max-sm:hidden"></div>
+						<MadeInGermany />
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="bg-surface">
+			<div class="mx-auto w-full max-w-content px-4 pt-16 sm:px-6">
+				<div class="flex flex-col gap-10 pb-16">
+					<div class="flex flex-col items-start gap-6">
+						<Badge>Vezérlések</Badge>
+						<h2 class="max-w-165 font-heading text-[3rem]/[1.2] font-normal tracking-[-0.02em] text-text max-md:text-[2rem]/[1.2]">
+							Kényelem egyetlen gombnyomásra.
+						</h2>
+						<div class="h-1 w-20 bg-primary"></div>
+						<p class="max-w-113.5 text-[0.9375rem]/[1.8125rem] text-text-body">
+							Fali kapcsolók, távirányítók és automatikák redőnyhöz, napellenzőhöz és zsalúziához. Egyszerű kezelés, megbízható rádiós kapcsolat.
+						</p>
+					</div>
+
+					<ul class="grid grid-cols-4 gap-2 max-lg:grid-cols-2 max-sm:grid-cols-1">
+						{
+							products.map((product) => (
+								<li class="flex">
+									<ProductCard
+										title={product.title}
+										productType={product.productType}
+										description={product.shortDescription}
+										href={`${routes.products.path}/${product.slug}`}
+										image={{ src: imageUrl(product.image, 600), alt: product.image.alt }}
+										class="w-full"
+									/>
+								</li>
+							))
+						}
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<CtaBanner
+			title="Tervezzük meg együtt."
+			text="Személyes tanácsadás, felméréstől a beüzemelésig."
+			buttonLabel="Kapcsolatfelvétel"
+			href={routes.contact.path}
+			image={{ src: "/global/cta-bg.webp", alt: "Az Elero irodaháza borús ég alatt" }}
+		/>
+	</main>
 </Base>
