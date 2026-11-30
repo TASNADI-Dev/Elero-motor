@@ -66,6 +66,7 @@
 	--color-text-link: var(--color-blue-500);
 
 	--color-border-strong: var(--color-gray-200);
+	--color-border-inverse: var(--color-gray-500);
 
 	--color-shadow: var(--color-black);
 

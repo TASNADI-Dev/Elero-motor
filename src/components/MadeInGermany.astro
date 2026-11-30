@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<div class:list={["flex items-center gap-3.5", className]} {...rest}>
+	<div
+		class="flex size-11 shrink-0 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--color-text-inverse)_28%,transparent)] bg-[color-mix(in_srgb,var(--color-text-inverse)_12%,transparent)] backdrop-blur-[6px]"
+	>
+		<img src="/global/icon-check-verified.svg" width="22" height="22" alt="" />
+	</div>
+	<div class="flex flex-col gap-1 text-[0.875rem]/5">
+		<p class="text-[0.9375rem]/5 font-bold">Made in Germany</p>
+		<p>Németországban fejlesztve és gyártva</p>
+	</div>
+</div>
