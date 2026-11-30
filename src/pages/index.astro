@@ -1,5 +1,22 @@
 ---
 import Base from "../layouts/Base.astro";
+import Badge from "../components/Badge.astro";
+import Button from "../components/Button.astro";
+
+const productCards = [
+	{
+		title: "Motorok",
+		description: "Redőnyhöz, napellenzőhöz, zsalúziához.",
+		image: "/home/products-motors.jpg",
+		alt: "Redőnyös ablakok egy világos homlokzaton",
+	},
+	{
+		title: "Vezérlések és távirányítók",
+		description: "Fali kapcsolók, távirányítók, okosotthon.",
+		image: "/home/products-controls.jpg",
+		alt: "Fali vezérlő egy világos falon az üvegfal mellett",
+	},
+];
 
 const stripItems = [
 	"Redőnymotorok",
@@ -85,6 +102,59 @@ const repeatedFrom = stripItems.length - 2;
 						}
 					</ul>
 				</div>
+			</div>
+		</section>
+
+		<section class="bg-surface">
+			<div class="mx-auto flex w-full max-w-content flex-col gap-12 px-4 py-35 sm:px-6 max-md:py-20">
+				<div class="flex flex-col items-start gap-6">
+					<Badge>Termékeink</Badge>
+					<h2 class="max-w-150 font-heading text-[3rem]/[1.2] font-normal tracking-[-0.02em] text-text max-md:text-[2rem]/[1.2]">
+						Fedezze fel prémium motorjainkat és vezérléseinket
+					</h2>
+					<div class="h-1 w-20 bg-primary"></div>
+					<p class="max-w-150 text-[0.9375rem]/[1.8125rem] text-text-body">
+						Fedezze fel prémium motorjainkat és vezérléseinket, melyek tökéletesen illeszkednek otthona stílusához.
+						Innováció és megbízhatóság egy helyen.
+					</p>
+				</div>
+
+				<ul class="grid grid-cols-2 gap-2 max-md:grid-cols-1">
+					{
+						productCards.map((card) => (
+							<li class="group/card relative isolate flex h-100 flex-col justify-end overflow-hidden rounded-[4px] bg-surface-dark p-8 text-text-inverse transition-shadow duration-300 has-[h3_a:focus-visible]:shadow-[0_0_0_2px_var(--color-surface),0_0_0_5px_var(--color-primary)] max-sm:h-80 max-sm:p-6 motion-reduce:transition-none">
+								<div class="absolute inset-0 -z-10">
+									<img
+										src={card.image}
+										width="1277"
+										height="800"
+										alt={card.alt}
+										loading="lazy"
+										class="size-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-108 motion-reduce:transition-none motion-reduce:group-hover/card:scale-100"
+									/>
+									<div class="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_5%,color-mix(in_srgb,var(--color-surface-dark)_30%,transparent)_20%,color-mix(in_srgb,var(--color-surface-dark)_50%,transparent)_35%,color-mix(in_srgb,var(--color-surface-dark)_65%,transparent)_50%,color-mix(in_srgb,var(--color-surface-dark)_75%,transparent)_65%,color-mix(in_srgb,var(--color-surface-dark)_80%,transparent)_80%)]" />
+								</div>
+
+								<div class="flex flex-col items-start gap-4 xl:flex-row xl:items-center xl:justify-between">
+									<div class="flex flex-col gap-1.5">
+										<h3 class="font-heading text-[1.625rem]/8 font-bold tracking-[-0.01em]">
+											<a
+												href="#"
+												class="no-underline after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:outline-none"
+											>
+												{card.title}
+											</a>
+										</h3>
+										<p class="text-[0.9375rem]/6 text-text-inverse-muted">{card.description}</p>
+									</div>
+									<Button href="#" tabindex={-1} aria-hidden="true" class="z-20 shrink-0">
+										Megnézem
+									</Button>
+								</div>
+							</li>
+						))
+					}
+				</ul>
 			</div>
 		</section>
 	</main>

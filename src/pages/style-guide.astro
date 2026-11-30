@@ -1,6 +1,7 @@
 ---
 // Internal style guide: lists every theme color and reusable component. Noindex, not linked anywhere.
 import "../styles/global.css";
+import Badge from "../components/Badge.astro";
 import Button from "../components/Button.astro";
 import Nav from "../components/Nav.astro";
 import NavLink from "../components/NavLink.astro";
@@ -74,6 +75,12 @@ const buttonSizes = ["large", "small"] as const;
 						)
 					}
 				</ul>
+			</section>
+			<section class="mt-16">
+				<h2 class="font-heading text-3xl">Badge</h2>
+				<div class="mt-8">
+					<Badge>Termékeink</Badge>
+				</div>
 			</section>
 			<section class="mt-16">
 				<h2 class="font-heading text-3xl">Nav link</h2>

@@ -1,0 +1,17 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"span">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<span
+	class:list={[
+		"inline-flex items-center justify-center overflow-clip rounded-full border border-[color-mix(in_srgb,var(--color-text-inverse)_28%,transparent)] bg-primary-subtle px-2 py-1 text-[0.875rem]/5 font-medium whitespace-nowrap text-primary-active backdrop-blur-[6px]",
+		className,
+	]}
+	{...rest}
+>
+	<slot />
+</span>
