@@ -22,6 +22,19 @@ export const getHomeReferences = (limit = 3) =>
 		{ limit },
 	);
 
+export type VideoSummary = {
+	_id: string;
+	title: string;
+	url: string;
+};
+
+// The most recently created videos, newest first.
+export const getLatestVideos = (limit = 3) =>
+	sanityClient.fetch<VideoSummary[]>(
+		`*[_type == "video" && defined(url)] | order(_createdAt desc)[0...$limit]{ _id, title, url }`,
+		{ limit },
+	);
+
 // Slugs and titles used to generate the static detail pages.
 export const getReferenceSlugs = () =>
 	sanityClient.fetch<{ slug: string; title: string }[]>(

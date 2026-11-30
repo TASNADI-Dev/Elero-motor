@@ -6,6 +6,7 @@ import Button from "../components/Button.astro";
 import Nav from "../components/Nav.astro";
 import NavLink from "../components/NavLink.astro";
 import ReferenceCard from "../components/ReferenceCard.astro";
+import VideoCard from "../components/VideoCard.astro";
 import SearchButton from "../components/SearchButton.astro";
 import css from "../styles/global.css?raw";
 
@@ -104,7 +105,22 @@ const buttonSizes = ["large", "small"] as const;
 				</ul>
 			</section>
 			<section class="mt-16">
-				<h2 class="font-heading text-3xl">Nav link</h2>
+				<h2 class="font-heading text-3xl">Video card</h2>
+					<ul class="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2">
+						<li>
+							<VideoCard
+								title="The new Son transmitter generation from elero."
+								videoId="T2MXXW-a-3Y"
+								thumbnail="https://i.ytimg.com/vi/T2MXXW-a-3Y/mqdefault.jpg"
+							/>
+						</li>
+						<li>
+							<VideoCard title="Video without a thumbnail" videoId="T2MXXW-a-3Y" thumbnail={null} />
+						</li>
+					</ul>
+				</section>
+				<section class="mt-16">
+					<h2 class="font-heading text-3xl">Nav link</h2>
 				<ul class="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2">
 					<li>
 						<div class="rounded-2xl bg-surface-muted p-6 text-text">

@@ -3,11 +3,14 @@ import Base from "../layouts/Base.astro";
 import Badge from "../components/Badge.astro";
 import Button from "../components/Button.astro";
 import ReferenceCard from "../components/ReferenceCard.astro";
+import VideoCard from "../components/VideoCard.astro";
 import { routes } from "../routes";
 import { imageUrl } from "../sanity/image";
-import { getHomeReferences } from "../sanity/queries";
+import { getHomeReferences, getLatestVideos } from "../sanity/queries";
+import { getYoutubeId, getYoutubeThumbnail } from "../utils/youtube";
 
 const references = await getHomeReferences(3);
+const videos = await getLatestVideos(3);
 
 const productCards = [
 	{
@@ -360,6 +363,41 @@ const repeatedFrom = stripItems.length - 2;
 						</div>
 					</div>
 				</div>
+			</div>
+		</section>
+
+		<section class="bg-surface">
+			<div class="mx-auto grid w-full max-w-content grid-cols-2 items-start gap-2 px-4 py-28 sm:px-6 max-lg:grid-cols-1 max-lg:gap-10 max-md:py-20">
+				<div class="flex flex-col items-start gap-6">
+					<div class="flex flex-col items-start gap-6">
+						<Badge>Videóink</Badge>
+						<h2 class="font-heading text-[3rem]/[1.2] font-normal tracking-[-0.02em] text-text max-md:text-[2rem]/[1.2]">
+							<span class="block">Nézze meg</span>
+							<span class="block">működés közben.</span>
+						</h2>
+						<div class="h-1 w-20 bg-primary"></div>
+						<p class="max-w-113.5 text-[0.9375rem]/[1.8125rem] text-text-body">
+							Villák, luxus rezidenciák és modern irodaházak, ahol az elero rendszerek megbízhatóan és csendesen
+							működnek, biztosítva a kényelmet és az innovatív vezérlést minden helyszínen.
+						</p>
+					</div>
+					<Button href={routes.videos.path} variant="secondary">Összes videó</Button>
+				</div>
+
+				<ul class="flex flex-col gap-2">
+					{
+						videos.map((video) => {
+							const videoId = getYoutubeId(video.url);
+							return (
+								videoId && (
+									<li>
+										<VideoCard title={video.title} videoId={videoId} thumbnail={getYoutubeThumbnail(video.url)} />
+									</li>
+								)
+							);
+						})
+					}
+				</ul>
 			</div>
 		</section>
 	</main>

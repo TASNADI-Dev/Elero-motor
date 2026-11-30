@@ -2,5 +2,6 @@
 import type { SchemaTypeDefinition } from 'sanity';
 import { product } from './product';
 import { projectReference } from './project-reference';
+import { video } from './video';
 
-export const schemaTypes: SchemaTypeDefinition[] = [product, projectReference];
+export const schemaTypes: SchemaTypeDefinition[] = [product, projectReference, video];
