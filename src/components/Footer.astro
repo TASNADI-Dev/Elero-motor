@@ -1,0 +1,91 @@
+---
+import FooterLink from "./FooterLink.astro";
+import { routes } from "../routes";
+
+const columns = [
+	{
+		title: "Termékek",
+		links: [
+			{ label: routes.motors.title, href: routes.motors.path },
+			{ label: routes.controls.title, href: routes.controls.path },
+		],
+	},
+	{
+		title: "Elero",
+		links: [
+			{ label: routes.references.title, href: routes.references.path },
+			{ label: routes.videos.title, href: routes.videos.path },
+			{ label: routes.about.title, href: routes.about.path },
+		],
+	},
+	{
+		title: routes.contact.title,
+		links: [{ label: "Kapcsolatfelvétel", href: routes.contact.path }],
+	},
+];
+const legalLinks = [
+	{ label: routes.privacy.title, href: routes.privacy.path },
+	{ label: routes.imprint.title, href: routes.imprint.path },
+];
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-surface-dark pt-16 pb-10 text-text-inverse lg:pt-20 lg:pb-12">
+	<div class="mx-auto flex w-full max-w-content flex-col gap-12 px-4 sm:px-6 lg:gap-16">
+		<div class="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
+			<a
+				href={routes.home.path}
+				class="self-start rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+			>
+				<img src="/global/logo-elero.svg" width="176" height="26" alt="elero – főoldal" />
+			</a>
+			<div class="flex flex-wrap gap-x-12 gap-y-10 lg:gap-x-20">
+				{
+					columns.map((column) => (
+						<div class="flex flex-col gap-3.5">
+							<h2 class="text-[0.9375rem]/5 font-bold">{column.title}</h2>
+							<ul class="flex flex-col items-start gap-3.5 text-[0.9375rem]/5">
+								{column.links.map((link) => (
+									<li>
+										<FooterLink href={link.href}>{link.label}</FooterLink>
+									</li>
+								))}
+							</ul>
+						</div>
+					))
+				}
+			</div>
+		</div>
+		<div class="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between sm:gap-x-6">
+			<p class="flex flex-wrap gap-x-6 gap-y-2 text-[0.8125rem]/5 text-text-inverse-faint">
+				<span>© <span data-footer-year>{year}</span> elero. Minden jog fenntartva.</span>
+				<span>
+					Design by <a
+						href="https://www.tasnadi.co/hu"
+						target="_blank"
+						rel="noopener"
+						class="rounded-sm underline underline-offset-2 transition-colors duration-300 hover:text-text-inverse focus-visible:text-text-inverse focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none"
+						>TASNADI<span class="sr-only"> (új lapon nyílik meg)</span></a
+					>
+				</span>
+			</p>
+			<ul class="flex flex-wrap gap-x-6 gap-y-2 text-[0.8125rem]/5">
+				{
+					legalLinks.map((link) => (
+						<li>
+							<FooterLink href={link.href} size="small">
+								{link.label}
+							</FooterLink>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+</footer>
+
+<script>
+	// Sets the copyright year from the current date so the static build never shows an outdated year.
+	const yearElement = document.querySelector("[data-footer-year]");
+	if (yearElement) yearElement.textContent = String(new Date().getFullYear());
+</script>

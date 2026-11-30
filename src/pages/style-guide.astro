@@ -4,6 +4,8 @@ import "../styles/global.css";
 import Badge from "../components/Badge.astro";
 import Button from "../components/Button.astro";
 import CtaBanner from "../components/CtaBanner.astro";
+import Footer from "../components/Footer.astro";
+import FooterLink from "../components/FooterLink.astro";
 import Nav from "../components/Nav.astro";
 import NavLink from "../components/NavLink.astro";
 import ReferenceCard from "../components/ReferenceCard.astro";
@@ -159,6 +161,29 @@ const buttonSizes = ["large", "small"] as const;
 				<h2 class="font-heading text-3xl">Main nav</h2>
 				<div class="mt-8 rounded-2xl bg-surface-dark pb-4">
 					<Nav />
+				</div>
+			</section>
+			<section class="mt-16">
+				<h2 class="font-heading text-3xl">Footer link</h2>
+				<ul class="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2">
+					<li>
+						<div class="rounded-2xl bg-surface-dark p-6">
+							<FooterLink href="#">Motorok</FooterLink>
+						</div>
+						<p class="mt-2 text-sm">Normal</p>
+					</li>
+					<li>
+						<div class="rounded-2xl bg-surface-dark p-6">
+							<FooterLink href="#" size="small">Adatvédelem</FooterLink>
+						</div>
+						<p class="mt-2 text-sm">Small</p>
+					</li>
+				</ul>
+			</section>
+			<section class="mt-16">
+				<h2 class="font-heading text-3xl">Footer</h2>
+				<div class="mt-8 overflow-hidden rounded-2xl">
+					<Footer />
 				</div>
 			</section>
 		</main>

@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"a"> & { href: string; size?: "normal" | "small" };
+
+const { class: className, size = "normal", ...rest } = Astro.props;
+---
+
+<a
+	class:list={[
+		"group relative flex w-fit rounded-sm no-underline transition-colors duration-300 hover:text-text-inverse focus-visible:text-text-inverse focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none",
+		size === "normal" ? "text-[0.9375rem]/5 text-text-inverse-subtle" : "text-[0.8125rem]/5 text-text-inverse-faint",
+		className,
+	]}
+	{...rest}
+>
+	<slot />
+	<!-- Hanging underline grows in from the left on hover and slides out to the right on leave; it does not change the link height. -->
+	<span class="pointer-events-none absolute inset-x-0 -bottom-0.5 h-px overflow-hidden" aria-hidden="true">
+		<span
+			class="block h-full w-full origin-right scale-x-0 bg-text-inverse transition-[scale] duration-300 ease-out group-hover:origin-left group-hover:scale-x-100 group-focus-visible:origin-left group-focus-visible:scale-x-100 motion-reduce:transition-none"
+		></span>
+	</span>
+</a>
