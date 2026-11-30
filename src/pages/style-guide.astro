@@ -3,6 +3,7 @@
 import "../styles/global.css";
 import Badge from "../components/Badge.astro";
 import Button from "../components/Button.astro";
+import CtaBanner from "../components/CtaBanner.astro";
 import Nav from "../components/Nav.astro";
 import NavLink from "../components/NavLink.astro";
 import ReferenceCard from "../components/ReferenceCard.astro";
@@ -82,6 +83,18 @@ const buttonSizes = ["large", "small"] as const;
 				<h2 class="font-heading text-3xl">Badge</h2>
 				<div class="mt-8">
 					<Badge>Termékeink</Badge>
+				</div>
+			</section>
+			<section class="mt-16">
+				<h2 class="font-heading text-3xl">CTA banner</h2>
+				<div class="-mx-2 mt-8">
+					<CtaBanner
+						title="Tervezzük meg együtt."
+						text="Személyes tanácsadás, felméréstől a beüzemelésig."
+						buttonLabel="Kapcsolatfelvétel"
+						href="#"
+						image={{ src: "/global/cta-bg.webp", alt: "Az Elero irodaháza borús ég alatt" }}
+					/>
 				</div>
 			</section>
 			<section class="mt-16">
