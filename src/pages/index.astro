@@ -2,16 +2,24 @@
 import Base from "../layouts/Base.astro";
 import Badge from "../components/Badge.astro";
 import Button from "../components/Button.astro";
+import ReferenceCard from "../components/ReferenceCard.astro";
+import { routes } from "../routes";
+import { imageUrl } from "../sanity/image";
+import { getHomeReferences } from "../sanity/queries";
+
+const references = await getHomeReferences(3);
 
 const productCards = [
 	{
 		title: "Motorok",
+		href: routes.motors.path,
 		description: "Redőnyhöz, napellenzőhöz, zsalúziához.",
 		image: "/home/products-motors.jpg",
 		alt: "Redőnyös ablakok egy világos homlokzaton",
 	},
 	{
 		title: "Vezérlések és távirányítók",
+		href: routes.controls.path,
 		description: "Fali kapcsolók, távirányítók, okosotthon.",
 		image: "/home/products-controls.jpg",
 		alt: "Fali vezérlő egy világos falon az üvegfal mellett",
@@ -139,7 +147,7 @@ const repeatedFrom = stripItems.length - 2;
 									<div class="flex flex-col gap-1.5">
 										<h3 class="font-heading text-[1.625rem]/8 font-bold tracking-[-0.01em]">
 											<a
-												href="#"
+												href={card.href}
 												class="no-underline after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:outline-none"
 											>
 												{card.title}
@@ -147,10 +155,45 @@ const repeatedFrom = stripItems.length - 2;
 										</h3>
 										<p class="text-[0.9375rem]/6 text-text-inverse-muted">{card.description}</p>
 									</div>
-									<Button href="#" tabindex={-1} aria-hidden="true" class="z-20 shrink-0">
+									<Button href={card.href} tabindex={-1} aria-hidden="true" class="z-20 shrink-0">
 										Megnézem
 									</Button>
 								</div>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</section>
+
+		<section class="bg-surface">
+			<div class="mx-auto flex w-full max-w-content flex-col gap-10 px-4 py-28 sm:px-6 max-md:py-20">
+				<div class="flex items-end justify-between gap-8 max-md:flex-col max-md:items-start">
+					<div class="flex flex-col items-start gap-6">
+						<Badge>Referenciáink</Badge>
+						<h2 class="max-w-165 font-heading text-[3rem]/[1.2] font-normal tracking-[-0.02em] text-text max-md:text-[2rem]/[1.2]">
+							Villák, rezidenciák és irodák, ahol már elero rendszerek dolgoznak.
+						</h2>
+						<div class="h-1 w-20 bg-primary"></div>
+						<p class="max-w-113.5 text-[0.9375rem]/[1.8125rem] text-text-body">
+							Villák, rezidenciák és irodaházak, ahol az elero rendszerek megbízhatóan és csendesen működnek.
+						</p>
+					</div>
+					<Button href={routes.references.path} variant="secondary" class="shrink-0">Összes referencia</Button>
+				</div>
+
+				<ul
+					class="grid grid-cols-3 gap-2 max-lg:grid-cols-1 max-lg:gap-10 [&:has(>li:hover)>li:not(:hover)]:opacity-40 [&:has(>li_a:focus-visible)>li:not(:has(a:focus-visible))]:opacity-40"
+				>
+					{
+						references.map((reference) => (
+							<li class="transition-opacity duration-300 motion-reduce:transition-none">
+								<ReferenceCard
+									title={reference.title}
+									description={reference.summary}
+									href={`${routes.references.path}/${reference.slug}`}
+									image={{ src: imageUrl(reference.coverImage, 880), alt: reference.coverImage.alt }}
+								/>
 							</li>
 						))
 					}

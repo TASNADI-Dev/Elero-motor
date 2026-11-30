@@ -7,4 +7,7 @@ export const routes = {
 	videos: { path: "/videok", title: "Videók" },
 	references: { path: "/referenciak", title: "Referenciák" },
 	contact: { path: "/kapcsolat", title: "Kapcsolat" },
+	products: { path: "/termekek", title: "Termékek" },
+	privacy: { path: "/adatvedelmi-tajekoztato", title: "Adatvédelmi tájékoztató" },
+	imprint: { path: "/impresszum", title: "Impresszum" },
 } as const;

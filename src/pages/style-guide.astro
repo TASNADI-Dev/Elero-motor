@@ -5,6 +5,7 @@ import Badge from "../components/Badge.astro";
 import Button from "../components/Button.astro";
 import Nav from "../components/Nav.astro";
 import NavLink from "../components/NavLink.astro";
+import ReferenceCard from "../components/ReferenceCard.astro";
 import SearchButton from "../components/SearchButton.astro";
 import css from "../styles/global.css?raw";
 
@@ -81,6 +82,26 @@ const buttonSizes = ["large", "small"] as const;
 				<div class="mt-8">
 					<Badge>Termékeink</Badge>
 				</div>
+			</section>
+			<section class="mt-16">
+				<h2 class="font-heading text-3xl">Reference card</h2>
+				<ul class="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2">
+					<li>
+						<ReferenceCard
+							title="Hotel Kameha Grand"
+							description="Karl Heinz Sommer építész ötcsillagos szállodája nemcsak a formájával tűnik ki. Passzív napenergiát, intelligens hűtést és geotermiát használ."
+							href="#"
+							image={{ src: "/home/products-motors.jpg", alt: "Redőnyös ablakok egy világos homlokzaton" }}
+						/>
+					</li>
+					<li>
+						<ReferenceCard
+							title="Torre Aquarela"
+							href="#"
+							image={{ src: "/home/products-controls.jpg", alt: "Fali vezérlő egy világos falon az üvegfal mellett" }}
+						/>
+					</li>
+				</ul>
 			</section>
 			<section class="mt-16">
 				<h2 class="font-heading text-3xl">Nav link</h2>

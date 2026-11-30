@@ -1,0 +1,52 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Button from "./Button.astro";
+
+type Props = Omit<HTMLAttributes<"article">, "title"> & {
+	title: string;
+	description?: string | null;
+	href: string;
+	image: { src: string; alt?: string };
+};
+
+const { title, description, href, image, class: className, ...rest } = Astro.props;
+---
+
+<article class:list={["group/card relative flex flex-col gap-6", className]} {...rest}>
+	<div
+		class="relative isolate flex h-100 items-center justify-center overflow-hidden rounded-[4px] bg-surface-muted transition-shadow duration-300 group-has-[a:focus-visible]/card:shadow-[0_0_0_2px_var(--color-surface),0_0_0_5px_var(--color-primary)] max-sm:h-80 motion-reduce:transition-none"
+	>
+		<img
+			src={image.src}
+			alt={image.alt || title}
+			loading="lazy"
+			class="absolute inset-0 -z-10 size-full object-cover transition-[scale,filter] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-110 group-hover/card:blur-xs group-has-[a:focus-visible]/card:scale-110 group-has-[a:focus-visible]/card:blur-xs motion-reduce:transition-none motion-reduce:group-hover/card:scale-100 motion-reduce:group-hover/card:blur-none motion-reduce:group-has-[a:focus-visible]/card:scale-100 motion-reduce:group-has-[a:focus-visible]/card:blur-none"
+		/>
+		<Button
+			href={href}
+			tabindex={-1}
+			aria-hidden="true"
+			class="pointer-events-none opacity-0 transition-opacity duration-300 group-hover/card:opacity-100 group-has-[a:focus-visible]/card:opacity-100 motion-reduce:transition-none"
+		>
+			Megnézem
+		</Button>
+	</div>
+
+	<div class="flex flex-col items-start gap-2">
+		<h3
+			class="font-heading text-[1.25rem]/[1.2] font-medium text-text transition-colors duration-300 group-hover/card:text-primary group-has-[a:focus-visible]/card:text-primary motion-reduce:transition-none"
+		>
+			<a href={href} class="no-underline after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:outline-none">
+				{title}
+			</a>
+		</h3>
+		<div class="h-0.5 w-12 bg-primary"></div>
+		{
+			description && (
+				<p class="line-clamp-3 text-[0.9375rem]/6 text-text-body transition-colors duration-300 group-hover/card:text-text group-has-[a:focus-visible]/card:text-text motion-reduce:transition-none">
+					{description}
+				</p>
+			)
+		}
+	</div>
+</article>

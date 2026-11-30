@@ -1,0 +1,34 @@
+// GROQ queries that load content from Sanity for the pages.
+import { sanityClient } from "sanity:client";
+
+export type ReferenceSummary = {
+	_id: string;
+	title: string;
+	slug: string;
+	summary: string | null;
+	coverImage: { alt?: string; asset: { _ref: string; _type: "reference" } };
+};
+
+// Only a few references are needed on the home page; which ones does not matter yet, so the oldest are taken.
+export const getHomeReferences = (limit = 3) =>
+	sanityClient.fetch<ReferenceSummary[]>(
+		`*[_type == "projectReference" && defined(slug.current) && defined(coverImage.asset)] | order(_createdAt asc)[0...$limit]{
+			_id,
+			title,
+			"slug": slug.current,
+			"summary": pt::text(description[0]),
+			coverImage
+		}`,
+		{ limit },
+	);
+
+// Slugs and titles used to generate the static detail pages.
+export const getReferenceSlugs = () =>
+	sanityClient.fetch<{ slug: string; title: string }[]>(
+		`*[_type == "projectReference" && defined(slug.current)]{ "slug": slug.current, title }`,
+	);
+
+export const getProductSlugs = () =>
+	sanityClient.fetch<{ slug: string; title: string }[]>(
+		`*[_type == "product" && defined(slug.current)]{ "slug": slug.current, title }`,
+	);

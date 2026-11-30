@@ -1,0 +1,15 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getReferenceSlugs } from "../../sanity/queries";
+
+export async function getStaticPaths() {
+	const references = await getReferenceSlugs();
+	return references.map(({ slug, title }) => ({ params: { slug }, props: { title } }));
+}
+
+const { title } = Astro.props;
+---
+
+<Base title={title}>
+	<main></main>
+</Base>
