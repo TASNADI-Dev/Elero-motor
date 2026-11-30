@@ -39,7 +39,7 @@ const year = new Date().getFullYear();
 			>
 				<img src="/global/logo-elero.svg" width="176" height="26" alt="elero – főoldal" />
 			</a>
-			<div class="flex flex-wrap gap-x-12 gap-y-10 lg:gap-x-20">
+			<div class="flex flex-col gap-10 sm:flex-row sm:gap-x-12 lg:gap-x-20">
 				{
 					columns.map((column) => (
 						<div class="flex flex-col gap-3.5">
@@ -56,10 +56,10 @@ const year = new Date().getFullYear();
 				}
 			</div>
 		</div>
-		<div class="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between sm:gap-x-6">
-			<p class="flex flex-wrap gap-x-6 gap-y-2 text-[0.8125rem]/5 text-text-inverse-faint">
-				<span>© <span data-footer-year>{year}</span> elero. Minden jog fenntartva.</span>
-				<span>
+		<div class="flex flex-col gap-3 text-[0.8125rem]/5 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+			<div class="flex flex-col gap-3 text-text-inverse-faint sm:flex-row sm:gap-6">
+				<p>© <span data-footer-year>{year}</span> elero. Minden jog fenntartva.</p>
+				<p>
 					Design by <a
 						href="https://www.tasnadi.co/hu"
 						target="_blank"
@@ -67,9 +67,9 @@ const year = new Date().getFullYear();
 						class="rounded-sm underline underline-offset-2 transition-colors duration-300 hover:text-text-inverse focus-visible:text-text-inverse focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none"
 						>TASNADI<span class="sr-only"> (új lapon nyílik meg)</span></a
 					>
-				</span>
-			</p>
-			<ul class="flex flex-wrap gap-x-6 gap-y-2 text-[0.8125rem]/5">
+				</p>
+			</div>
+			<ul class="flex flex-col gap-3 sm:flex-row sm:gap-6">
 				{
 					legalLinks.map((link) => (
 						<li>
