@@ -46,14 +46,11 @@
 	--color-gray-800: #2d2d30;
 	--color-gray-900: #18181a;
 
-	--color-orange-500: #f39200;
-
 	/* Semantic colors: mapped to the base palette, named by purpose. */
 	--color-primary: var(--color-blue-500);
 	--color-primary-hover: var(--color-blue-600);
 	--color-primary-active: var(--color-blue-700);
 	--color-primary-subtle: var(--color-blue-100);
-	--color-accent: var(--color-orange-500);
 
 	--color-surface: var(--color-white);
 	--color-surface-muted: var(--color-gray-0);
@@ -62,14 +59,11 @@
 	--color-text: var(--color-gray-900);
 	--color-text-body: var(--color-gray-700);
 	--color-text-muted: var(--color-gray-600);
-	--color-text-subtle: var(--color-gray-400);
 	--color-text-inverse: var(--color-white);
 	--color-text-inverse-muted: var(--color-gray-300);
 	--color-text-link: var(--color-blue-500);
 
-	--color-border: var(--color-gray-100);
 	--color-border-strong: var(--color-gray-200);
-	--color-border-dark: var(--color-gray-800);
 
 	--color-shadow: var(--color-black);
 
