@@ -166,41 +166,6 @@ const repeatedFrom = stripItems.length - 2;
 			</div>
 		</section>
 
-		<section class="bg-surface">
-			<div class="mx-auto flex w-full max-w-content flex-col gap-10 px-4 py-28 sm:px-6 max-md:py-20">
-				<div class="flex items-end justify-between gap-8 max-md:flex-col max-md:items-start">
-					<div class="flex flex-col items-start gap-6">
-						<Badge>Referenciáink</Badge>
-						<h2 class="max-w-165 font-heading text-[3rem]/[1.2] font-normal tracking-[-0.02em] text-text max-md:text-[2rem]/[1.2]">
-							Villák, rezidenciák és irodák, ahol már elero rendszerek dolgoznak.
-						</h2>
-						<div class="h-1 w-20 bg-primary"></div>
-						<p class="max-w-113.5 text-[0.9375rem]/[1.8125rem] text-text-body">
-							Villák, rezidenciák és irodaházak, ahol az elero rendszerek megbízhatóan és csendesen működnek.
-						</p>
-					</div>
-					<Button href={routes.references.path} variant="secondary" class="shrink-0">Összes referencia</Button>
-				</div>
-
-				<ul
-					class="grid grid-cols-3 gap-2 max-lg:grid-cols-1 max-lg:gap-10 [&:has(>li:hover)>li:not(:hover)]:opacity-40 [&:has(>li_a:focus-visible)>li:not(:has(a:focus-visible))]:opacity-40"
-				>
-					{
-						references.map((reference) => (
-							<li class="transition-opacity duration-300 motion-reduce:transition-none">
-								<ReferenceCard
-									title={reference.title}
-									description={reference.summary}
-									href={`${routes.references.path}/${reference.slug}`}
-									image={{ src: imageUrl(reference.coverImage, 880), alt: reference.coverImage.alt }}
-								/>
-							</li>
-						))
-					}
-				</ul>
-			</div>
-		</section>
-
 		<section class="relative h-144 overflow-hidden bg-surface-muted [container-type:size] lg:h-190">
 			<!-- The photo always covers the whole section (like background-size: cover); the text sits on the left, the remote on the right. -->
 			<div class="absolute top-1/2 left-1/2 aspect-[1536/864] w-[max(100cqw,calc(100cqh*1536/864))] -translate-x-1/2 -translate-y-1/2">
@@ -276,7 +241,144 @@ const repeatedFrom = stripItems.length - 2;
 				</div>
 			</div>
 		</section>
+
+		<section class="bg-surface">
+			<div class="mx-auto flex w-full max-w-content flex-col gap-10 px-4 py-28 sm:px-6 max-md:py-20">
+				<div class="flex items-end justify-between gap-8 max-md:flex-col max-md:items-start">
+					<div class="flex flex-col items-start gap-6">
+						<Badge>Referenciáink</Badge>
+						<h2 class="max-w-165 font-heading text-[3rem]/[1.2] font-normal tracking-[-0.02em] text-text max-md:text-[2rem]/[1.2]">
+							Villák, rezidenciák és irodák, ahol már elero rendszerek dolgoznak.
+						</h2>
+						<div class="h-1 w-20 bg-primary"></div>
+						<p class="max-w-113.5 text-[0.9375rem]/[1.8125rem] text-text-body">
+							Villák, rezidenciák és irodaházak, ahol az elero rendszerek megbízhatóan és csendesen működnek.
+						</p>
+					</div>
+					<Button href={routes.references.path} variant="secondary" class="shrink-0">Összes referencia</Button>
+				</div>
+
+				<ul
+					class="grid grid-cols-3 gap-2 max-lg:grid-cols-1 max-lg:gap-10 [&:has(>li:hover)>li:not(:hover)]:opacity-40 [&:has(>li_a:focus-visible)>li:not(:has(a:focus-visible))]:opacity-40"
+				>
+					{
+						references.map((reference) => (
+							<li class="transition-opacity duration-300 motion-reduce:transition-none">
+								<ReferenceCard
+									title={reference.title}
+									description={reference.summary}
+									href={`${routes.references.path}/${reference.slug}`}
+									image={{ src: imageUrl(reference.coverImage, 880), alt: reference.coverImage.alt }}
+								/>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</section>
+
+		<section class="relative isolate overflow-hidden bg-surface-muted">
+			<img
+				src="/home/about-bg.jpg"
+				width="1600"
+				height="1600"
+				alt=""
+				loading="lazy"
+				class="pointer-events-none absolute inset-0 -z-10 size-full object-cover opacity-50"
+			/>
+			<div class="mx-auto w-full max-w-content px-4 py-28 sm:px-6 max-md:py-20">
+				<div class="grid grid-cols-[1.28fr_1fr] gap-2 max-lg:grid-cols-1 max-lg:gap-10">
+					<div class="flex flex-col gap-6">
+						<div class="flex flex-col items-start gap-6">
+							<Badge>Rólunk</Badge>
+							<h2 class="font-heading text-[3rem]/[1.2] font-normal tracking-[-0.02em] text-text max-md:text-[2rem]/[1.2]">
+								<span class="block">Németországból,</span>
+								<span class="block">pontossággal.</span>
+							</h2>
+							<div class="h-1 w-20 bg-primary"></div>
+						</div>
+
+						<!-- The YouTube player only loads after a click (privacy-friendly domain, no autoplay on page load). -->
+						<div
+							data-video
+							data-video-src="https://www.youtube-nocookie.com/embed/ylppqXqLFKM?si=sScCm4dFqkHGcUu2&autoplay=1"
+							class="relative isolate h-100 overflow-hidden rounded-[4px] bg-surface-dark max-lg:aspect-video max-lg:h-auto"
+						>
+							<button
+								type="button"
+								class="group/play absolute inset-0 cursor-pointer focus-visible:shadow-[inset_0_0_0_3px_var(--color-primary)] focus-visible:outline-none"
+							>
+								<img
+									src="/home/about-building.jpg"
+									width="1924"
+									height="603"
+									alt="Videó lejátszása: az elero bemutatkozó videója"
+									loading="lazy"
+									class="absolute inset-0 size-full object-cover object-[60%_center]"
+								/>
+								<span class="absolute inset-0 bg-surface-dark/45" aria-hidden="true"></span>
+								<img
+									src="/home/icon-play.svg"
+									width="48"
+									height="48"
+									alt=""
+									class="absolute top-1/2 left-1/2 size-12 -translate-x-1/2 -translate-y-1/2 transition-transform duration-300 ease-out group-hover/play:scale-110 group-focus-visible/play:scale-110 motion-reduce:transition-none motion-reduce:group-hover/play:scale-100 motion-reduce:group-focus-visible/play:scale-100"
+								/>
+							</button>
+						</div>
+
+						<div class="flex flex-col items-start gap-8">
+							<p class="max-w-150 text-[0.9375rem]/[1.8125rem] text-text-body">
+								Az elero motorjait és vezérléseit Németországban fejlesztik és gyártják. A motoros árnyékolás
+								kényelme a mindennapok apró pillanataiban rejlik. A reggeli fényektől az esti pihenésig igazodhat
+								otthona ritmusához. Fedezze fel az elero világát, és találja meg a hozzá illő megoldást!
+							</p>
+							<Button href={routes.about.path} variant="secondary">Ismerjen meg minket</Button>
+						</div>
+					</div>
+
+					<div class="flex flex-col gap-2">
+						<div class="relative h-53.5 shrink-0 overflow-hidden rounded-[4px]">
+							<img
+								src="/home/about-entrance.jpg"
+								width="1924"
+								height="603"
+								alt="Az elero székhelyének bejárata faburkolattal és üvegfallal"
+								loading="lazy"
+								class="absolute inset-0 size-full object-cover object-[25%_center]"
+							/>
+						</div>
+						<div class="relative min-h-96 flex-1 overflow-hidden rounded-[4px] max-sm:min-h-80">
+							<img
+								src="/home/about-building.jpg"
+								width="1924"
+								height="603"
+								alt="Az elero irodaháza alkonyatkor, megvilágított ablakokkal"
+								loading="lazy"
+								class="absolute inset-0 size-full object-cover object-[70%_center]"
+							/>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
 	</main>
+
+	<script>
+		// Home about video: swaps the poster for the YouTube player (autoplay) only when the poster is clicked.
+		const video = document.querySelector<HTMLElement>("[data-video]");
+		video?.querySelector("button")?.addEventListener("click", () => {
+			const frame = document.createElement("iframe");
+			frame.src = video.dataset.videoSrc ?? "";
+			frame.title = "Az elero bemutatkozó videója";
+			frame.allow = "autoplay; encrypted-media; picture-in-picture; web-share";
+			frame.referrerPolicy = "strict-origin-when-cross-origin";
+			frame.allowFullscreen = true;
+			frame.className = "absolute inset-0 size-full";
+			video.replaceChildren(frame);
+			frame.focus();
+		});
+	</script>
 
 	<script>
 		// Home hotspot: a click or tap on the dot toggles its card (hover and keyboard focus also show it); a click elsewhere or Escape closes it.
