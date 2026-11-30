@@ -157,5 +157,99 @@ const repeatedFrom = stripItems.length - 2;
 				</ul>
 			</div>
 		</section>
+
+		<section class="relative h-144 overflow-hidden bg-surface-muted [container-type:size] lg:h-190">
+			<!-- The photo always covers the whole section (like background-size: cover); the text sits on the left, the remote on the right. -->
+			<div class="absolute top-1/2 left-1/2 aspect-[1536/864] w-[max(100cqw,calc(100cqh*1536/864))] -translate-x-1/2 -translate-y-1/2">
+				<img
+					src="/home/closing-bg.jpg"
+					width="1536"
+					height="864"
+					alt="Férfi egy kézi távirányítót tart a kezében"
+					loading="lazy"
+					class="size-full"
+				/>
+			</div>
+			<!-- Below lg the text can reach over the photo, so a light fade on the left side keeps it readable while the photo still shows through. -->
+			<div class="pointer-events-none absolute inset-0 bg-linear-to-r from-surface-muted/90 from-45% to-transparent to-80% sm:from-30% sm:to-60% lg:hidden"></div>
+
+			<div class="pointer-events-none absolute inset-0 z-10 flex items-center pb-12 lg:pb-24">
+				<div class="mx-auto flex w-full max-w-content flex-col items-start gap-7 px-4 sm:px-6 *:pointer-events-auto max-sm:gap-5">
+					<Badge>Újdonságunk</Badge>
+					<h2 class="font-heading text-[3rem]/[1.2] font-normal tracking-[-0.02em] text-text max-lg:text-[2rem]/[1.2] max-sm:text-[1.75rem]/[1.2]">
+						<span class="block">Fedezze fel velünk az</span>
+						<span class="block">egyedi megoldásokat.</span>
+					</h2>
+					<div class="h-1 w-20 bg-primary"></div>
+					<p class="max-w-76 text-xl/7.5 text-text-body max-sm:max-w-44 max-sm:text-[1.0625rem]/7">
+						Személyre szabott tanácsadás, a helyszíni felméréstől a teljes beüzemelésig.
+					</p>
+					<Button href="#">Termék megtekintése</Button>
+				</div>
+			</div>
+
+			<!-- The dot is placed from the photo's own geometry (63.4% / 24.8% of the covering box), so it stays on the remote's display at every size. Above the text, so it is always clickable. -->
+			<div
+				data-hotspot
+				class="pointer-events-none absolute inset-0 z-20 [--box-h:max(100cqh,calc(100cqw*864/1536))] [--box-w:max(100cqw,calc(100cqh*1536/864))] [--dot-x:calc(50cqw_+_0.134*var(--box-w))] [--dot-y:calc(50cqh_-_0.252*var(--box-h))]"
+			>
+				<button
+					type="button"
+					aria-label="TempoSon 868 – termékinformáció"
+					aria-expanded="false"
+					class="pointer-events-auto absolute top-(--dot-y) left-(--dot-x) size-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full focus-visible:shadow-[0_0_0_2px_var(--color-surface),0_0_0_5px_var(--color-primary)] focus-visible:outline-none"
+				>
+					<span class="absolute inset-0 animate-hotspot-pulse rounded-full bg-primary/32 motion-reduce:animate-none" aria-hidden="true"></span>
+					<span
+						class="absolute inset-2.5 rounded-full bg-surface shadow-[0_4px_12px_color-mix(in_srgb,var(--color-shadow)_25%,transparent)]"
+						aria-hidden="true"></span>
+					<span class="absolute inset-[0.9375rem] rounded-full bg-primary" aria-hidden="true"></span>
+				</button>
+
+				<!-- Desktop: card to the right of the dot. Below lg it sits under the dot and is kept inside the screen. The ::before strip bridges the gap so hover is not lost on the way to the card. -->
+				<div
+					class="pointer-events-none invisible absolute top-[calc(var(--dot-y)_+_2rem)] left-[clamp(1rem,calc(var(--dot-x)_-_8rem),calc(100cqw_-_17rem))] z-10 flex items-center gap-3.5 rounded-[20px] bg-surface py-2 pr-5 pl-2 opacity-0 shadow-[0_8px_24px_color-mix(in_srgb,var(--color-shadow)_16%,transparent)] transition-[opacity,translate,visibility] duration-200 ease-out before:absolute before:inset-x-0 before:bottom-full before:h-3 before:content-[''] hotspot-open:pointer-events-auto hotspot-open:visible hotspot-open:opacity-100 motion-reduce:transition-none lg:top-(--dot-y) lg:left-[calc(var(--dot-x)_+_2rem)] lg:-translate-y-1/2 lg:translate-x-1 lg:before:inset-x-auto lg:before:inset-y-0 lg:before:right-full lg:before:bottom-0 lg:before:h-auto lg:before:w-3 lg:hotspot-open:translate-x-0"
+				>
+					<img
+						src="/home/hotspot-temposon.jpg"
+						width="64"
+						height="64"
+						alt="Fehér TempoSon 868 kézi távirányító"
+						loading="lazy"
+						class="size-16 shrink-0 rounded-[14px] object-cover"
+					/>
+					<div class="flex flex-col gap-1 whitespace-nowrap">
+						<div class="flex flex-col">
+							<p class="text-[0.9375rem]/[1.25] font-bold text-text">TempoSon 868</p>
+							<p class="text-[0.8125rem]/[1.25] font-medium text-text-muted">Időzítős kézi távirányító</p>
+						</div>
+						<a
+							href="#"
+							class="text-[0.875rem]/[1.25] font-bold text-text-link underline underline-offset-2 after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+						>
+							Megnézem
+						</a>
+					</div>
+				</div>
+			</div>
+		</section>
 	</main>
+
+	<script>
+		// Home hotspot: a click or tap on the dot toggles its card (hover and keyboard focus also show it); a click elsewhere or Escape closes it.
+		const hotspot = document.querySelector<HTMLElement>("[data-hotspot]");
+		const dot = hotspot?.querySelector("button");
+		const setOpen = (open: boolean) => {
+			hotspot?.toggleAttribute("data-open", open);
+			dot?.setAttribute("aria-expanded", String(open));
+		};
+
+		dot?.addEventListener("click", () => setOpen(!hotspot?.hasAttribute("data-open")));
+		document.addEventListener("click", (event) => {
+			if (!hotspot?.contains(event.target as Node)) setOpen(false);
+		});
+		document.addEventListener("keydown", (event) => {
+			if (event.key === "Escape") setOpen(false);
+		});
+	</script>
 </Base>

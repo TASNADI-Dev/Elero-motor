@@ -93,6 +93,26 @@
 	}
 }
 
+/* Product hotspot: the dot's halo gently fades and swells in a loop. */
+@theme static {
+	--animate-hotspot-pulse: hotspot-pulse 2.4s ease-in-out infinite;
+
+	@keyframes hotspot-pulse {
+		0%,
+		100% {
+			opacity: 1;
+			scale: 1;
+		}
+		50% {
+			opacity: 0.3;
+			scale: 1.2;
+		}
+	}
+}
+
+/* Matches inside a product hotspot that is hovered, keyboard-focused or opened by a click or tap. */
+@custom-variant hotspot-open (&:where([data-hotspot]:is(:hover, :has(:focus-visible), [data-open]) *));
+
 /* One-shot page load animations (same easing as the button fill). Stagger them with animation-delay. */
 @theme static {
 	--animate-load-rise: load-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
