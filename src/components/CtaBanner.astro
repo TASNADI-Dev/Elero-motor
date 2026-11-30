@@ -14,7 +14,7 @@ const { title, text, buttonLabel, href, image } = Astro.props;
 
 <section class="bg-surface p-2">
 	<div
-		class="relative isolate flex min-h-[min(80svh,760px)] items-center justify-center overflow-hidden rounded-[28px] bg-surface-dark px-30 py-28 text-text-inverse max-lg:px-10 max-lg:py-20 max-sm:px-6 max-sm:py-16"
+		class="relative isolate flex min-h-[min(80svh,760px)] items-center justify-center overflow-hidden rounded-[28px] bg-surface-dark py-28 text-text-inverse max-lg:py-20 max-sm:py-16"
 	>
 		<div class="absolute inset-0 -z-10">
 			<img src={image.src} width="1924" height="603" alt={image.alt} loading="lazy" class="size-full object-cover" />
@@ -24,7 +24,7 @@ const { title, text, buttonLabel, href, image } = Astro.props;
 			</div>
 		</div>
 
-		<div class="flex w-full max-w-content flex-col items-start gap-7">
+		<div class="flex w-[min(calc(100%+1rem),var(--container-content))] shrink-0 flex-col items-start gap-7 px-4 sm:px-6">
 			<h2 class="font-heading text-[5rem]/[1.1] font-medium tracking-[-0.02em] max-lg:text-[3.5rem]/[1.1] max-sm:text-[2.5rem]/[1.1]">
 				{title}
 			</h2>
