@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
-type Variant = "primary" | "secondary";
+type Variant = "primary" | "secondary" | "link";
 type Size = "large" | "small";
 type BaseProps = { variant?: Variant; size?: Size };
 type LinkProps = BaseProps & HTMLAttributes<"a"> & { href: string };
@@ -12,7 +12,8 @@ const { variant = "primary", size = "large", class: className, ...rest } = Astro
 const Tag = rest.href ? "a" : "button";
 const attrs = Tag === "button" ? { type: "button", ...rest } : rest;
 
-const base = [
+// Pill buttons (primary, secondary).
+const pillBase = [
 	"group relative isolate inline-flex max-w-full cursor-pointer items-center justify-center overflow-hidden rounded-full font-sans font-bold whitespace-nowrap no-underline",
 	// Shadow on hover, press-down on click, white + blue focus ring.
 	"transition-[scale,box-shadow] duration-300 ease-out",
@@ -26,7 +27,14 @@ const base = [
 	"motion-reduce:transition-none motion-reduce:before:transition-none motion-reduce:active:scale-100",
 ];
 
+// Text button with an underline that creeps in from the left on hover and slides out to the right on leave.
+const linkBase = [
+	"group inline-flex max-w-full cursor-pointer flex-col items-start gap-1 rounded-xs font-sans text-[0.8125rem]/5 font-bold tracking-[0.04em] whitespace-nowrap text-primary-hover no-underline",
+	"focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary",
+];
+
 const variants: Record<Variant, string[]> = {
+	link: [],
 	primary: [
 		"bg-primary text-text-inverse before:bg-primary-hover",
 		"hover:shadow-[0_0.5rem_1.25rem_-0.375rem_color-mix(in_srgb,var(--color-primary)_60%,transparent)]",
@@ -39,6 +47,8 @@ const variants: Record<Variant, string[]> = {
 	],
 };
 
+const isLink = variant === "link";
+
 const sizes: Record<Size, string> = {
 	large: "px-7 py-3.5 text-[0.8125rem]/6 tracking-[0.04em]",
 	small: "px-5 py-2.5 text-[0.8125rem]/5",
@@ -50,6 +60,18 @@ const labelClasses = [
 ];
 ---
 
-<Tag class:list={[base, variants[variant], sizes[size], className]} {...attrs}>
-	<span class:list={labelClasses}><slot /></span>
-</Tag>
+{
+	isLink ? (
+		<Tag class:list={[linkBase, className]} {...attrs}>
+			<span><slot /></span>
+			<span
+				aria-hidden="true"
+				class="block h-[1.5px] w-full origin-right scale-x-0 bg-primary-hover transition-[scale] duration-300 ease-out group-hover:origin-left group-hover:scale-x-100 group-focus-visible:origin-left group-focus-visible:scale-x-100 motion-reduce:transition-none"
+			/>
+		</Tag>
+	) : (
+		<Tag class:list={[pillBase, variants[variant], sizes[size], className]} {...attrs}>
+			<span class:list={labelClasses}><slot /></span>
+		</Tag>
+	)
+}
