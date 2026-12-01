@@ -1,9 +1,14 @@
 ---
 import Base from "../../layouts/Base.astro";
+import Badge from "../../components/Badge.astro";
+import Button from "../../components/Button.astro";
 import FeatureCard from "../../components/FeatureCard.astro";
-import ProductHero from "../../components/ProductHero.astro";
+import ProductGallery from "../../components/ProductGallery.astro";
+import RichTextSpans from "../../components/RichTextSpans.astro";
 import { imageUrl } from "../../sanity/image";
+import { routes } from "../../routes";
 import { getProductDetails } from "../../sanity/queries";
+import type { RichTextBlock } from "../../sanity/queries";
 
 export async function getStaticPaths() {
 	const products = await getProductDetails();
@@ -11,6 +16,7 @@ export async function getStaticPaths() {
 }
 
 const { product } = Astro.props;
+const { description, specs } = product;
 
 // The main image comes first, followed by the extra gallery images in their Studio order.
 const images = [product.image, ...(product.gallery ?? [])].map((image) => ({
@@ -19,17 +25,68 @@ const images = [product.image, ...(product.gallery ?? [])].map((image) => ({
 }));
 
 const features = (product.features ?? []).filter((feature) => feature.trim());
+
+const blockText = (block: RichTextBlock) => (block.children ?? []).map((span) => span.text).join("").trim();
+
+type Node =
+	| { type: "paragraph" | "subheading"; block: RichTextBlock }
+	| { type: "list"; items: RichTextBlock[] };
+
+// The description is the single source of the left column: a leading subheading becomes the large section heading,
+// consecutive bullet items are grouped into one list, and empty blocks are skipped.
+let leadHeading: RichTextBlock | null = null;
+const nodes: Node[] = [];
+for (const block of description ?? []) {
+	if (block._type !== "block" || !blockText(block)) continue;
+	if (block.listItem) {
+		const last = nodes.at(-1);
+		if (last?.type === "list") last.items.push(block);
+		else nodes.push({ type: "list", items: [block] });
+	} else if (block.style === "h3") {
+		if (nodes.length === 0 && !leadHeading) leadHeading = block;
+		else nodes.push({ type: "subheading", block });
+	} else {
+		nodes.push({ type: "paragraph", block });
+	}
+}
+
+const rows = (specs ?? []).filter((spec) => spec.label?.trim() && spec.value?.trim());
 ---
 
 <Base title={product.title}>
 	<main>
-		<ProductHero
-			title={product.title}
-			productType={product.productType}
-			intro={product.shortDescription}
-			images={images}
-			technicalDataUrl={product.technicalDataUrl}
-		/>
+		<section class="relative isolate overflow-hidden bg-surface-dark text-text-inverse">
+			<div
+				class="mx-auto grid w-full max-w-content grid-cols-2 items-center gap-12 px-4 pt-36 pb-24 sm:px-6 max-lg:grid-cols-1 max-lg:gap-10 max-lg:pt-28 max-lg:pb-16"
+			>
+				<div class="flex max-w-155 flex-col items-start gap-6">
+					<Badge class="animate-load-rise motion-reduce:animate-none">{product.productType}</Badge>
+					<h1
+						class="animate-load-rise font-heading text-[5.5rem]/23 font-medium tracking-[-0.02em] break-words [animation-delay:150ms] motion-reduce:animate-none max-lg:text-[4rem]/17 max-sm:text-[2.5rem]/11"
+					>
+						{product.title}
+					</h1>
+					<p class="max-w-140 animate-load-rise text-xl/7.5 font-bold text-text-inverse-muted [animation-delay:450ms] motion-reduce:animate-none">
+						{product.shortDescription}
+					</p>
+					<div class="flex flex-wrap items-center gap-3 animate-load-rise [animation-delay:600ms] motion-reduce:animate-none">
+						<Button href={routes.contact.path}>Ajánlatkérés</Button>
+						{
+							product.technicalDataUrl && (
+								<Button variant="secondary" href={product.technicalDataUrl} target="_blank" rel="noopener">
+									Műszaki adatlap (PDF)
+								</Button>
+							)
+						}
+					</div>
+				</div>
+
+				<ProductGallery
+					images={images}
+					class="max-w-150 animate-load-rise justify-self-end [animation-delay:280ms] motion-reduce:animate-none max-lg:order-first max-lg:justify-self-start"
+				/>
+			</div>
+		</section>
 
 		{
 			features.length > 0 && (
@@ -55,5 +112,82 @@ const features = (product.features ?? []).filter((feature) => feature.trim());
 				</section>
 			)
 		}
+
+		<section class="bg-surface">
+			<div
+				class:list={[
+					"mx-auto grid w-full max-w-content grid-cols-2 items-start gap-20 px-4 pb-28 sm:px-6 max-lg:grid-cols-1 max-lg:gap-10 max-md:pb-16",
+					features.length === 0 && "pt-28 max-md:pt-16",
+				]}
+			>
+				<div class="flex flex-col items-start gap-6">
+					<Badge>Részletes leírás</Badge>
+					{
+						leadHeading && (
+							<h2 class="font-heading text-[3rem]/[1.2] font-normal tracking-[-0.02em] text-text max-md:text-[2rem]/[1.2]">
+								<RichTextSpans block={leadHeading} />
+							</h2>
+						)
+					}
+					<div class:list={["flex flex-col gap-7.5 text-[1.125rem]/7.5 text-text-body", leadHeading && "mt-2"]}>
+						{
+							nodes.map((node) => {
+								if (node.type === "list") {
+									return (
+										<ul class="flex list-disc flex-col gap-2 pl-6 marker:text-primary">
+											{node.items.map((item) => (
+												<li>
+													<RichTextSpans block={item} />
+												</li>
+											))}
+										</ul>
+									);
+								}
+								if (node.type === "subheading") {
+									return (
+										<h3 class="font-heading text-[1.5rem]/8 font-medium tracking-[-0.01em] text-text">
+											<RichTextSpans block={node.block} />
+										</h3>
+									);
+								}
+								return (
+									<p>
+										<RichTextSpans block={node.block} />
+									</p>
+								);
+							})
+						}
+					</div>
+				</div>
+
+				<div class="rounded-[28px] bg-surface-muted p-10 max-sm:p-6">
+					<h2 class="font-heading text-[1.75rem]/8.5 font-medium tracking-[-0.01em] text-text">Műszaki adatok</h2>
+					<table class="mt-5 w-full">
+						<tbody>
+							{
+								rows.map((spec) => (
+									<tr class="border-t border-border-strong">
+										<th
+											scope="row"
+											class="w-55 py-3.5 pr-4 text-left align-top text-[0.9375rem]/5.5 font-normal text-text-muted max-sm:w-2/5"
+										>
+											{spec.label}
+										</th>
+										<td class="py-3.5 align-top text-[0.9375rem]/5.5 font-medium break-words text-text">{spec.value}</td>
+									</tr>
+								))
+							}
+						</tbody>
+					</table>
+					{
+						product.technicalDataUrl && (
+							<Button variant="secondary" href={product.technicalDataUrl} target="_blank" rel="noopener" class="mt-6">
+								Műszaki adatlap (PDF)
+							</Button>
+						)
+					}
+				</div>
+			</div>
+		</section>
 	</main>
 </Base>

@@ -1,0 +1,9 @@
+---
+import type { RichTextBlock } from "../sanity/queries";
+
+type Props = { block: RichTextBlock };
+
+const { block } = Astro.props;
+---
+
+{(block.children ?? []).map((span) => (span.marks?.includes("strong") ? <strong class="font-bold">{span.text}</strong> : span.text))}

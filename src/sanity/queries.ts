@@ -66,6 +66,17 @@ export const getProductsByCategory = (category: "motors" | "controls") =>
 
 type SanityImage = { alt?: string; asset: { _ref: string; _type: "reference" } };
 
+// A block of the shared rich text field: paragraph or subheading ("h3"), optionally a bullet list item, with bold spans.
+export type RichTextBlock = {
+	_key: string;
+	_type: string;
+	style?: string;
+	listItem?: string;
+	children?: { _key: string; text: string; marks?: string[] }[];
+};
+
+export type ProductSpec = { _key: string; label: string; value: string };
+
 export type ProductDetail = {
 	_id: string;
 	title: string;
@@ -75,6 +86,8 @@ export type ProductDetail = {
 	image: SanityImage;
 	gallery: SanityImage[] | null;
 	features: string[] | null;
+	description: RichTextBlock[] | null;
+	specs: ProductSpec[] | null;
 	technicalDataUrl: string | null;
 };
 
@@ -90,6 +103,8 @@ export const getProductDetails = () =>
 			image,
 			"gallery": gallery[defined(asset)],
 			features,
+			description,
+			specs,
 			"technicalDataUrl": technicalDataFile.asset->url
 		}`,
 	);

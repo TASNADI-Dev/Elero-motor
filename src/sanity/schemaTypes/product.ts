@@ -94,6 +94,7 @@ export const product = defineType({
 			type: 'array',
 			description: 'A termék részletes bemutatása bekezdésekkel, alcímekkel és felsorolásokkal.',
 			of: [richTextBlock],
+			validation: (rule) => rule.required().min(1).error('A leírás kitöltése kötelező.'),
 		}),
 		defineField({
 			name: 'features',
@@ -133,6 +134,7 @@ export const product = defineType({
 					},
 				}),
 			],
+			validation: (rule) => rule.required().min(1).error('Legalább egy műszaki adat megadása kötelező.'),
 		}),
 		defineField({
 			name: 'technicalDataFile',
