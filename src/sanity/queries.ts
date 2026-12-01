@@ -43,10 +43,28 @@ export const getLatestVideos = (limit = 3) =>
 		{ limit },
 	);
 
-// Slugs and titles used to generate the static detail pages.
-export const getReferenceSlugs = () =>
-	sanityClient.fetch<{ slug: string; title: string }[]>(
-		`*[_type == "projectReference" && defined(slug.current)]{ "slug": slug.current, title }`,
+export type ReferenceDetail = {
+	title: string;
+	slug: string;
+	location: string;
+	building: string;
+	coverImage: {
+		alt?: string;
+		asset: { _ref: string; _type: "reference" };
+		hotspot?: { x: number; y: number };
+	};
+};
+
+// Every reference with the fields the detail pages need, used to generate the static detail pages.
+export const getReferenceDetails = () =>
+	sanityClient.fetch<ReferenceDetail[]>(
+		`*[_type == "projectReference" && defined(slug.current) && defined(coverImage.asset)]{
+			title,
+			"slug": slug.current,
+			location,
+			building,
+			coverImage
+		}`,
 	);
 
 export type ProductSummary = {

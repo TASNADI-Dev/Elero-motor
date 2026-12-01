@@ -52,17 +52,11 @@ export const projectReference = defineType({
 			validation: (rule) => rule.required().error('A helyszín kitöltése kötelező.'),
 		}),
 		defineField({
-			name: 'category',
-			title: 'Épület kategóriája',
-			type: 'string',
-			description: 'Rövid megnevezés a listakártyán (pl. „Szálloda”, „Lakóépület”, „Iskola”, „Kórház”).',
-			validation: (rule) => rule.required().error('Az épület kategóriájának kitöltése kötelező.'),
-		}),
-		defineField({
 			name: 'building',
 			title: 'Épület',
 			type: 'string',
-			description: 'Részletes megnevezés a részletoldalon, a fejlécben és az adatsorban (pl. „Ötcsillagos szálloda”).',
+			description: 'Az épület megnevezése a részletoldal fejlécében és az adatsorban (pl. „Ötcsillagos szálloda”, „Iskola”).',
+			validation: (rule) => rule.required().error('Az épület megnevezésének kitöltése kötelező.'),
 		}),
 		defineField({
 			name: 'projectHeading',
@@ -71,17 +65,18 @@ export const projectReference = defineType({
 			description: 'Az „A projekt” szekció főcíme a részletoldalon (pl. „Halk zsalúziák egy zöld épületben.”).',
 		}),
 		defineField({
+			name: 'shading',
+			title: 'Árnyékolás',
+			type: 'string',
+			description: 'Az árnyékolás típusa és gyártója (pl. „Alumínium zsalúzia, ABBA Protezioni Solari”).',
+			validation: (rule) => rule.required().error('Az árnyékolás kitöltése kötelező.'),
+		}),
+		defineField({
 			name: 'description',
 			title: 'A projekt leírása',
 			type: 'array',
 			description: 'A projekt bemutatása a részletoldalon, bekezdésekben.',
 			of: [paragraphBlock],
-		}),
-		defineField({
-			name: 'shading',
-			title: 'Árnyékolás',
-			type: 'string',
-			description: 'Az árnyékolás típusa és gyártója (pl. „Alumínium zsalúzia, ABBA Protezioni Solari”).',
 		}),
 		defineField({
 			name: 'gallery',
@@ -135,10 +130,10 @@ export const projectReference = defineType({
 		}),
 	],
 	preview: {
-		select: { title: 'title', location: 'location', category: 'category', media: 'coverImage' },
-		prepare: ({ title, location, category, media }) => ({
+		select: { title: 'title', location: 'location', building: 'building', media: 'coverImage' },
+		prepare: ({ title, location, building, media }) => ({
 			title,
-			subtitle: [location, category].filter(Boolean).join(' · '),
+			subtitle: [location, building].filter(Boolean).join(' · '),
 			media,
 		}),
 	},

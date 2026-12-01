@@ -1,15 +1,57 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { getReferenceSlugs } from "../../sanity/queries";
+import { imageUrl } from "../../sanity/image";
+import { getReferenceDetails } from "../../sanity/queries";
 
 export async function getStaticPaths() {
-	const references = await getReferenceSlugs();
-	return references.map(({ slug, title }) => ({ params: { slug }, props: { title } }));
+	const references = await getReferenceDetails();
+	return references.map((reference) => ({ params: { slug: reference.slug }, props: { reference } }));
 }
 
-const { title } = Astro.props;
+const { reference } = Astro.props;
+const { coverImage } = reference;
+
+const subtitle = [reference.location, reference.building].filter(Boolean).join(" · ");
+
+// The Studio hotspot decides which part of the photo stays visible when the hero crops it.
+const objectPosition = coverImage.hotspot ? `${coverImage.hotspot.x * 100}% ${coverImage.hotspot.y * 100}%` : undefined;
 ---
 
-<Base title={title}>
-	<main></main>
+<Base title={reference.title}>
+	<main>
+		<!-- At least 80svh tall, but never taller than 47.5rem (760px) unless the content itself needs more room. -->
+		<section class="relative isolate flex min-h-[min(80svh,47.5rem)] flex-col justify-end overflow-hidden bg-surface-dark text-text-inverse">
+			<div class="absolute inset-0 -z-10">
+				<img
+					src={imageUrl(coverImage, 1920)}
+					alt={coverImage.alt || reference.title}
+					loading="eager"
+					fetchpriority="high"
+					style={objectPosition && `object-position: ${objectPosition}`}
+					class="size-full animate-load-settle object-cover motion-reduce:animate-none"
+				/>
+				<div
+					class="absolute inset-0 bg-[linear-gradient(65deg,color-mix(in_srgb,var(--color-surface-dark)_92%,transparent)_46.8%,color-mix(in_srgb,var(--color-surface-dark)_55%,transparent)_66.8%,transparent_83.4%)] max-md:bg-none max-md:bg-surface-dark/80"
+				>
+				</div>
+			</div>
+
+			<div class="mx-auto flex w-full max-w-content flex-col px-4 pt-32 pb-24 sm:px-6">
+				<div class="flex flex-col gap-6">
+					<h1
+						class="animate-load-rise font-heading text-[5.5rem]/23 font-medium tracking-[-0.02em] break-words [animation-delay:150ms] motion-reduce:animate-none max-lg:text-[4rem]/17 max-sm:text-[2.5rem]/11"
+					>
+						{reference.title}
+					</h1>
+					{
+						subtitle && (
+							<p class="max-w-140 animate-load-rise text-xl/7.5 font-bold text-text-inverse-muted [animation-delay:450ms] motion-reduce:animate-none">
+								{subtitle}
+							</p>
+						)
+					}
+				</div>
+			</div>
+		</section>
+	</main>
 </Base>
