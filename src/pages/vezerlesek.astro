@@ -5,6 +5,7 @@ import Button from "../components/Button.astro";
 import CtaBanner from "../components/CtaBanner.astro";
 import MadeInGermany from "../components/MadeInGermany.astro";
 import ProductCard from "../components/ProductCard.astro";
+import Divider from "../components/Divider.astro";
 import { productPath, routes } from "../routes";
 import { imageUrl } from "../sanity/image";
 import { getProductsByCategory } from "../sanity/queries";
@@ -66,7 +67,7 @@ const products = await getProductsByCategory("controls");
 						<h2 class="max-w-165 font-heading text-[3rem]/[1.2] font-normal tracking-[-0.02em] text-text max-md:text-[2rem]/[1.2]">
 							Kényelem egyetlen gombnyomásra.
 						</h2>
-						<div class="h-1 w-20 bg-primary"></div>
+						<Divider />
 						<p class="max-w-113.5 text-[0.9375rem]/[1.8125rem] text-text-body">
 							Fali kapcsolók, távirányítók és automatikák redőnyhöz, napellenzőhöz és zsalúziához. Egyszerű kezelés, megbízható rádiós kapcsolat.
 						</p>

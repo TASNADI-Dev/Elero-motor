@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Badge from "../../components/Badge.astro";
 import ReferenceCard from "../../components/ReferenceCard.astro";
+import Divider from "../../components/Divider.astro";
 import { routes } from "../../routes";
 import { imageUrl } from "../../sanity/image";
 import { getAllReferences } from "../../sanity/queries";
@@ -51,7 +52,7 @@ const references = await getAllReferences();
 					<h2 class="max-w-165 font-heading text-[3rem]/[1.2] font-normal tracking-[-0.02em] text-text max-md:text-[2rem]/[1.2]">
 						Projektek Európától Dél-Amerikáig.
 					</h2>
-					<div class="h-1 w-20 bg-primary"></div>
+					<Divider />
 					<p class="max-w-113.5 text-[0.9375rem]/[1.8125rem] text-text-body">
 						Válasszon egy projektet, és nézze meg, milyen árnyékolók és elero motorok dolgoznak benne.
 					</p>

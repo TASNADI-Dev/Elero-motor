@@ -6,6 +6,7 @@ import CtaBanner from "../components/CtaBanner.astro";
 import MadeInGermany from "../components/MadeInGermany.astro";
 import ReferenceCard from "../components/ReferenceCard.astro";
 import VideoCard from "../components/VideoCard.astro";
+import Divider from "../components/Divider.astro";
 import { productPath, routes } from "../routes";
 import { imageUrl } from "../sanity/image";
 import { getHomeReferences, getLatestVideos, getProductsByCategory } from "../sanity/queries";
@@ -120,7 +121,7 @@ const repeatedFrom = stripItems.length - 2;
 					<h2 class="max-w-150 font-heading text-[3rem]/[1.2] font-normal tracking-[-0.02em] text-text max-md:text-[2rem]/[1.2]">
 						Fedezze fel prémium motorjainkat és vezérléseinket
 					</h2>
-					<div class="h-1 w-20 bg-primary"></div>
+					<Divider />
 					<p class="max-w-150 text-[0.9375rem]/[1.8125rem] text-text-body">
 						Fedezze fel prémium motorjainkat és vezérléseinket, melyek tökéletesen illeszkednek otthona stílusához.
 						Innováció és megbízhatóság egy helyen.
@@ -188,7 +189,7 @@ const repeatedFrom = stripItems.length - 2;
 						<span class="block">Fedezze fel velünk az</span>
 						<span class="block">egyedi megoldásokat.</span>
 					</h2>
-					<div class="h-1 w-20 bg-primary"></div>
+					<Divider />
 					<p class="max-w-76 text-xl/7.5 text-text-body max-sm:max-w-44 max-sm:text-[1.0625rem]/7">
 						Személyre szabott tanácsadás, a helyszíni felméréstől a teljes beüzemelésig.
 					</p>
@@ -250,7 +251,7 @@ const repeatedFrom = stripItems.length - 2;
 						<h2 class="max-w-165 font-heading text-[3rem]/[1.2] font-normal tracking-[-0.02em] text-text max-md:text-[2rem]/[1.2]">
 							Villák, rezidenciák és irodák, ahol már elero rendszerek dolgoznak.
 						</h2>
-						<div class="h-1 w-20 bg-primary"></div>
+						<Divider />
 						<p class="max-w-113.5 text-[0.9375rem]/[1.8125rem] text-text-body">
 							Villák, rezidenciák és irodaházak, ahol az elero rendszerek megbízhatóan és csendesen működnek.
 						</p>
@@ -295,7 +296,7 @@ const repeatedFrom = stripItems.length - 2;
 								<span class="block">Németországból,</span>
 								<span class="block">pontossággal.</span>
 							</h2>
-							<div class="h-1 w-20 bg-primary"></div>
+							<Divider />
 						</div>
 
 						<!-- The YouTube player only loads after a click (privacy-friendly domain, no autoplay on page load). -->
@@ -372,7 +373,7 @@ const repeatedFrom = stripItems.length - 2;
 							<span class="block">Nézze meg</span>
 							<span class="block">működés közben.</span>
 						</h2>
-						<div class="h-1 w-20 bg-primary"></div>
+						<Divider />
 						<p class="max-w-113.5 text-[0.9375rem]/[1.8125rem] text-text-body">
 							Villák, luxus rezidenciák és modern irodaházak, ahol az elero rendszerek megbízhatóan és csendesen
 							működnek, biztosítva a kényelmet és az innovatív vezérlést minden helyszínen.

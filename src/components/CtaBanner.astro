@@ -1,5 +1,6 @@
 ---
 import Button from "./Button.astro";
+import Divider from "./Divider.astro";
 
 interface Props {
 	title: string;
@@ -28,7 +29,7 @@ const { title, text, buttonLabel, href, image } = Astro.props;
 			<h2 class="font-heading text-[5rem]/[1.1] font-medium tracking-[-0.02em] max-lg:text-[3.5rem]/[1.1] max-sm:text-[2.5rem]/[1.1]">
 				{title}
 			</h2>
-			<div class="h-1 w-20 bg-primary"></div>
+			<Divider />
 			<p class="text-xl/7.5 max-sm:text-[1.0625rem]/7">{text}</p>
 			<Button href={href}>{buttonLabel}</Button>
 		</div>

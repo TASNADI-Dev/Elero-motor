@@ -9,6 +9,7 @@ import RichTextSpans from "../../components/RichTextSpans.astro";
 import { imageUrl } from "../../sanity/image";
 import { productCategoryRoutes, productPath, routes } from "../../routes";
 import ProductCard from "../../components/ProductCard.astro";
+import Divider from "../../components/Divider.astro";
 import { getProductDetails } from "../../sanity/queries";
 import type { RichTextBlock } from "../../sanity/queries";
 
@@ -112,7 +113,7 @@ const rows = (specs ?? []).filter((spec) => spec.label?.trim() && spec.value?.tr
 								<h2 class="max-w-165 font-heading text-[3rem]/[1.2] font-normal tracking-[-0.02em] text-text max-md:text-[2rem]/[1.2]">
 									Főbb jellemzők
 								</h2>
-								<div class="h-1 w-20 bg-primary" />
+								<Divider />
 							</div>
 
 							<ul class="grid grid-cols-3 gap-2 max-lg:grid-cols-2 max-sm:grid-cols-1">
