@@ -5,7 +5,7 @@ import { schemaTypes } from './src/sanity/schemaTypes';
 
 export default defineConfig({
 	name: 'default',
-	title: 'Elero Motor',
+	title: 'elero',
 	projectId: import.meta.env.PUBLIC_SANITY_PROJECT_ID,
 	dataset: import.meta.env.PUBLIC_SANITY_DATASET || 'production',
 	plugins: [structureTool()],

@@ -22,8 +22,8 @@ Whenever the user refers to the Figma design, the design file is: https://www.fi
 
 ## Page Titles (Meta Title)
 
-* **Pattern:** Every page's browser tab title (`<title>`) is `Page name | Elero Motor`: the page name, then a space, a vertical bar `|`, a space, and the site name `Elero Motor` written exactly like that (e.g. `Rólunk | Elero Motor`).
-* **Implementation:** `src/layouts/Base.astro` appends ` | Elero Motor` (the site title from the site settings) automatically, so a page passes only the page name as `title` (e.g. `<Base title={copy.pageTitle}>`) and never adds the suffix, the brand name or any other separator itself. Pages whose title comes from Sanity must follow the same pattern.
+* **Pattern:** Every page's browser tab title (`<title>`) is `Page name | elero`: the page name, then a space, a vertical bar `|`, a space, and the site name `elero` written exactly like that (e.g. `Rólunk | elero`).
+* **Implementation:** `src/layouts/Base.astro` appends ` | elero` (the site title from the site settings) automatically, so a page passes only the page name as `title` (e.g. `<Base title={copy.pageTitle}>`) and never adds the suffix, the brand name or any other separator itself. Pages whose title comes from Sanity must follow the same pattern.
 * **Every New Page:** Follow this pattern for every new page, (the page name is Hungarian). The home page uses the descriptive title, not just the brand name.
 * **Dashes:** The page name follows the dash rule above (no em dash `—`).
 
