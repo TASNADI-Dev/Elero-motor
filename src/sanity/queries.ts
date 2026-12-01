@@ -9,17 +9,25 @@ export type ReferenceSummary = {
 	coverImage: { alt?: string; asset: { _ref: string; _type: "reference" } };
 };
 
+const referenceSummaryFields = `{
+	_id,
+	title,
+	"slug": slug.current,
+	"summary": pt::text(description[0]),
+	coverImage
+}`;
+
 // Only a few references are needed on the home page; which ones does not matter yet, so the oldest are taken.
 export const getHomeReferences = (limit = 3) =>
 	sanityClient.fetch<ReferenceSummary[]>(
-		`*[_type == "projectReference" && defined(slug.current) && defined(coverImage.asset)] | order(_createdAt asc)[0...$limit]{
-			_id,
-			title,
-			"slug": slug.current,
-			"summary": pt::text(description[0]),
-			coverImage
-		}`,
+		`*[_type == "projectReference" && defined(slug.current) && defined(coverImage.asset)] | order(_createdAt asc)[0...$limit]${referenceSummaryFields}`,
 		{ limit },
+	);
+
+// Every reference for the references page, in the same order as on the home page.
+export const getAllReferences = () =>
+	sanityClient.fetch<ReferenceSummary[]>(
+		`*[_type == "projectReference" && defined(slug.current) && defined(coverImage.asset)] | order(_createdAt asc)${referenceSummaryFields}`,
 	);
 
 export type VideoSummary = {
