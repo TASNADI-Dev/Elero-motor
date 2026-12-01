@@ -1,0 +1,89 @@
+---
+// Reference image gallery: a large Swiper slider (same settings as the product gallery) with a thumbnail strip below.
+import "swiper/css";
+import type { HTMLAttributes } from "astro/types";
+import GalleryArrows from "./GalleryArrows.astro";
+
+type Props = HTMLAttributes<"div"> & {
+	images: { src: string; thumbSrc: string; alt: string; objectPosition?: string }[];
+};
+
+const { images, class: className, ...rest } = Astro.props;
+const hasMultiple = images.length > 1;
+---
+
+<div data-reference-gallery class:list={["flex flex-col gap-2", className]} {...rest}>
+	<div class="relative aspect-[1280/633] w-full overflow-hidden rounded-[20px] bg-surface-muted max-md:aspect-[4/3]">
+		<div class="swiper size-full">
+			<div class="swiper-wrapper">
+				{
+					images.map((image) => (
+						<div class="swiper-slide">
+							<img
+								src={image.src}
+								alt={image.alt}
+								width="1920"
+								height="950"
+								loading="lazy"
+								style={image.objectPosition && `object-position: ${image.objectPosition}`}
+								class="size-full object-cover"
+							/>
+						</div>
+					))
+				}
+			</div>
+		</div>
+
+		{hasMultiple && <GalleryArrows />}
+	</div>
+
+	{
+		hasMultiple && (
+			<ul class="grid grid-cols-6 gap-2 max-lg:grid-cols-4 max-sm:grid-cols-3">
+				{images.map((image, index) => (
+					<li>
+						<button
+							type="button"
+							data-gallery-thumb
+							data-active={index === 0 ? "" : undefined}
+							aria-current={index === 0 ? "true" : undefined}
+							class="relative block aspect-[212/136] w-full cursor-pointer overflow-hidden rounded-[20px] opacity-80 transition-[opacity,box-shadow] duration-300 after:absolute after:inset-0 after:rounded-[20px] after:border-4 after:border-primary after:opacity-0 after:transition-opacity after:duration-300 after:content-[''] hover:opacity-100 focus-visible:shadow-[0_0_0_2px_var(--color-surface),0_0_0_5px_var(--color-primary)] focus-visible:outline-none data-active:opacity-100 data-active:after:opacity-100 motion-reduce:transition-none motion-reduce:after:transition-none"
+						>
+							<img
+								src={image.thumbSrc}
+								alt={image.alt}
+								width="400"
+								height="257"
+								loading="lazy"
+								style={image.objectPosition && `object-position: ${image.objectPosition}`}
+								class="size-full object-cover"
+							/>
+						</button>
+					</li>
+				))}
+			</ul>
+		)
+	}
+</div>
+
+<script>
+	// Starts the shared gallery slider on every reference gallery and keeps the thumbnail strip in sync with it.
+	import { createGallerySlider } from "../scripts/gallery-slider";
+
+	document.querySelectorAll<HTMLElement>("[data-reference-gallery]").forEach((gallery) => {
+		const slider = createGallerySlider(gallery);
+		if (!slider) return;
+
+		const thumbs = [...gallery.querySelectorAll<HTMLButtonElement>("[data-gallery-thumb]")];
+		const syncThumbs = () =>
+			thumbs.forEach((thumb, index) => {
+				const active = index === slider.activeIndex;
+				thumb.toggleAttribute("data-active", active);
+				if (active) thumb.setAttribute("aria-current", "true");
+				else thumb.removeAttribute("aria-current");
+			});
+
+		slider.on("slideChange", syncThumbs);
+		thumbs.forEach((thumb, index) => thumb.addEventListener("click", () => slider.slideTo(index)));
+	});
+</script>

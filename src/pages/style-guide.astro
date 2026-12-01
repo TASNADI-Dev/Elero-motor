@@ -13,6 +13,7 @@ import NavLink from "../components/NavLink.astro";
 import ProductGallery from "../components/ProductGallery.astro";
 import ProductCard from "../components/ProductCard.astro";
 import ReferenceCard from "../components/ReferenceCard.astro";
+import ReferenceGallery from "../components/ReferenceGallery.astro";
 import VideoCard from "../components/VideoCard.astro";
 import SearchButton from "../components/SearchButton.astro";
 import css from "../styles/global.css?raw";
@@ -179,6 +180,20 @@ const buttonSizes = ["large", "small"] as const;
 						]}
 					/>
 					<ProductGallery images={[{ src: "/home/hotspot-temposon.jpg", alt: "Fehér TempoSon 868 kézi távirányító" }]} />
+				</div>
+			</section>
+			<section class="mt-16">
+				<h2 class="font-heading text-3xl">Reference gallery</h2>
+				<div class="mt-8 flex flex-col gap-8">
+					<ReferenceGallery
+						images={[
+							{ src: "/home/about-building.jpg", thumbSrc: "/home/about-building.jpg", alt: "Az elero irodaháza" },
+							{ src: "/home/products-motors.jpg", thumbSrc: "/home/products-motors.jpg", alt: "elero motorok" },
+							{ src: "/home/hotspot-temposon.jpg", thumbSrc: "/home/hotspot-temposon.jpg", alt: "Fehér TempoSon 868 kézi távirányító" },
+							{ src: "/references/hero-bg.jpg", thumbSrc: "/references/hero-bg.jpg", alt: "Szálloda homlokzata" },
+						]}
+					/>
+					<ReferenceGallery images={[{ src: "/home/about-building.jpg", thumbSrc: "/home/about-building.jpg", alt: "Az elero irodaháza" }]} />
 				</div>
 			</section>
 			<section class="mt-16">

@@ -56,6 +56,11 @@ export type ReferenceDetail = {
 		asset: { _ref: string; _type: "reference" };
 		hotspot?: { x: number; y: number };
 	};
+	gallery: {
+		alt?: string;
+		asset: { _ref: string; _type: "reference" };
+		hotspot?: { x: number; y: number };
+	}[] | null;
 };
 
 // Every reference with the fields the detail pages need, used to generate the static detail pages.
@@ -69,7 +74,8 @@ export const getReferenceDetails = () =>
 			shading,
 			projectHeading,
 			description,
-			coverImage
+			coverImage,
+			"gallery": gallery[_type == "galleryImage" && defined(asset)]
 		}`,
 	);
 
