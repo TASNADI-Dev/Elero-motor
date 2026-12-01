@@ -9,6 +9,9 @@ The Hungarian website of elero: motors, controls, references and videos in one p
 - [Sanity](https://www.sanity.io) – CMS, Studio embedded at `/studio`
 - [Swiper](https://swiperjs.com) – sliders and galleries
 - React – only for the embedded Sanity Studio
+- [Static Forms](https://www.staticforms.dev) – sends the contact form submissions by e-mail
+- [YouTube](https://www.youtube.com) – video embeds (privacy-enhanced `youtube-nocookie.com`) and thumbnails
+- [Cloudflare](https://www.cloudflare.com) – hosting
 
 ## Getting started
 
