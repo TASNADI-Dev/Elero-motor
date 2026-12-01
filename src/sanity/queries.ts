@@ -48,6 +48,9 @@ export type ReferenceDetail = {
 	slug: string;
 	location: string;
 	building: string;
+	shading: string;
+	projectHeading: string | null;
+	description: RichTextBlock[] | null;
 	coverImage: {
 		alt?: string;
 		asset: { _ref: string; _type: "reference" };
@@ -63,6 +66,9 @@ export const getReferenceDetails = () =>
 			"slug": slug.current,
 			location,
 			building,
+			shading,
+			projectHeading,
+			description,
 			coverImage
 		}`,
 	);
