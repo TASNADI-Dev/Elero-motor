@@ -44,14 +44,24 @@ const circleButton = [
 				</svg>
 			</button>
 		</div>
+		<div
+			data-search-panel
+			hidden
+			class="max-h-[min(24rem,60vh)] overflow-y-auto border-t border-border-strong px-4 pt-2 pb-4"
+		>
+			<p data-search-status aria-live="polite" class="px-2 py-2 text-[0.9375rem]/6 text-text-muted empty:hidden"></p>
+			<ul data-search-results class="flex flex-col gap-1"></ul>
+		</div>
 	</dialog>
 </div>
 
 <script>
-	// Opens the search overlay as a modal dialog; closes it via the close button or a backdrop click (Escape works natively).
+	// Opens the search overlay as a modal dialog and connects it to the product search; closes via the close button or a backdrop click (Escape works natively).
+	import { initProductSearch } from "../scripts/product-search";
+
 	document.querySelectorAll<HTMLElement>("[data-search]").forEach((root) => {
 		const dialog = root.querySelector("dialog")!;
-		root.querySelector("[data-search-open]")!.addEventListener("click", () => dialog.showModal());
+		initProductSearch(root);
 		root.querySelector("[data-search-close]")!.addEventListener("click", () => dialog.close());
 		dialog.addEventListener("click", (event) => {
 			if (event.target === dialog) dialog.close();

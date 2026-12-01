@@ -172,3 +172,25 @@ export const getProductDetails = () =>
 			"technicalDataUrl": technicalDataFile.asset->url
 		}`,
 	);
+
+export type SearchProduct = {
+	title: string;
+	slug: string;
+	category: "motors" | "controls";
+	productType: string;
+	shortDescription: string;
+	image: SanityImage;
+};
+
+// Every product with the fields the navigation search needs, used to build the static search index.
+export const getSearchProducts = () =>
+	sanityClient.fetch<SearchProduct[]>(
+		`*[_type == "product" && defined(slug.current) && defined(image.asset) && defined(category)]{
+			title,
+			"slug": slug.current,
+			category,
+			productType,
+			shortDescription,
+			image
+		}`,
+	);
