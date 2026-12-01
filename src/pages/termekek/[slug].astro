@@ -7,16 +7,29 @@ import ProductGallery from "../../components/ProductGallery.astro";
 import RichTextSpans from "../../components/RichTextSpans.astro";
 import { imageUrl } from "../../sanity/image";
 import { routes } from "../../routes";
+import ProductCard from "../../components/ProductCard.astro";
 import { getProductDetails } from "../../sanity/queries";
 import type { RichTextBlock } from "../../sanity/queries";
 
 export async function getStaticPaths() {
+	// getStaticPaths runs outside the module scope, so this constant has to live inside it.
+	const RELATED_PRODUCT_COUNT = 4;
 	const products = await getProductDetails();
-	return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+	return products.map((product) => ({
+		params: { slug: product.slug },
+		props: {
+			product,
+			// Other products of the same category as this one.
+			relatedProducts: products
+				.filter((other) => other.category === product.category && other._id !== product._id)
+				.slice(0, RELATED_PRODUCT_COUNT),
+		},
+	}));
 }
 
-const { product } = Astro.props;
+const { product, relatedProducts } = Astro.props;
 const { description, specs } = product;
+const categoryRoute = product.category === "controls" ? routes.controls : routes.motors;
 
 // The main image comes first, followed by the extra gallery images in their Studio order.
 const images = [product.image, ...(product.gallery ?? [])].map((image) => ({
@@ -189,5 +202,40 @@ const rows = (specs ?? []).filter((spec) => spec.label?.trim() && spec.value?.tr
 				</div>
 			</div>
 		</section>
+
+		{
+			relatedProducts.length > 0 && (
+				<section class="bg-surface">
+					<div class="mx-auto flex w-full max-w-content flex-col gap-10 px-4 pb-28 sm:px-6 max-md:pb-16">
+						<div class="flex items-end justify-between gap-8 max-md:flex-col max-md:items-start">
+							<div class="flex flex-col items-start gap-6">
+								<Badge>{categoryRoute.title}</Badge>
+								<h2 class="max-w-165 font-heading text-[3rem]/[1.2] font-normal tracking-[-0.02em] text-text max-md:text-[2rem]/[1.2]">
+									További termékeink
+								</h2>
+							</div>
+							<Button href={categoryRoute.path} variant="secondary" class="shrink-0">
+								Összes megtekintése
+							</Button>
+						</div>
+
+						<ul class="grid grid-cols-4 gap-2 max-lg:grid-cols-2 max-sm:grid-cols-1">
+							{relatedProducts.map((related) => (
+								<li class="flex">
+									<ProductCard
+										title={related.title}
+										productType={related.productType}
+										description={related.shortDescription}
+										href={`${routes.products.path}/${related.slug}`}
+										image={{ src: imageUrl(related.image, 600), alt: related.image.alt }}
+										class="w-full"
+									/>
+								</li>
+							))}
+						</ul>
+					</div>
+				</section>
+			)
+		}
 	</main>
 </Base>

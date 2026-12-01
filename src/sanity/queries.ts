@@ -81,6 +81,7 @@ export type ProductDetail = {
 	_id: string;
 	title: string;
 	slug: string;
+	category: "motors" | "controls";
 	productType: string;
 	shortDescription: string;
 	image: SanityImage;
@@ -98,6 +99,7 @@ export const getProductDetails = () =>
 			_id,
 			title,
 			"slug": slug.current,
+			category,
 			productType,
 			shortDescription,
 			image,
