@@ -8,7 +8,7 @@ const { class: className, ...rest } = Astro.props;
 
 <a
 	class:list={[
-		"group inline-flex flex-col gap-1 rounded-sm pt-1 text-[0.9375rem]/5 font-medium whitespace-nowrap no-underline transition-colors duration-300 hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none",
+		"group inline-flex flex-col gap-1 rounded-sm pt-1 text-[0.9375rem]/5 font-medium whitespace-nowrap no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary",
 		className,
 	]}
 	{...rest}
