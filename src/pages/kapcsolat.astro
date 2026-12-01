@@ -1,6 +1,34 @@
 ---
 import Base from "../layouts/Base.astro";
+import Badge from "../components/Badge.astro";
+import Button from "../components/Button.astro";
+import Divider from "../components/Divider.astro";
+import FormField from "../components/FormField.astro";
 import { routes } from "../routes";
+
+const contactDetails = [
+	{ label: "Telefon", value: "[+36 00 000 0000]", href: "tel:+36000000000", icon: "/contact/icon-phone.svg" },
+	{ label: "E-mail", value: "[info@cegnev.hu]", href: "mailto:info@cegnev.hu", icon: "/contact/icon-mail.svg" },
+	{ label: "Cím", value: "[0000 Város, Utca 00.]", icon: "/contact/icon-location.svg" },
+	{ label: "Nyitvatartás", value: "Hétfő–péntek, 8:00–16:00", icon: "/contact/icon-clock.svg" },
+];
+
+const companyDetails = [
+	{ label: "Cégnév", value: "[Cégnév Kft.]" },
+	{ label: "Székhely", value: "[0000 Város, Utca 00.]" },
+	{ label: "Adószám", value: "[00000000-0-00]" },
+	{ label: "Cégjegyzékszám", value: "[00-00-000000]" },
+	{ label: "Bankszámlaszám", value: "[00000000-00000000-00000000]" },
+];
+
+// Public by design: it can only send submissions to this one form.
+const formEndpoint = "https://api.staticforms.dev/submit";
+const formApiKey = "sf_0ee75028e2140ed4117a2d46";
+
+const topicOptions = [
+	{ value: "Ajánlatkérés", label: "Ajánlatkérés" },
+	{ value: "Egyéb", label: "Egyéb" },
+];
 ---
 
 <Base title={routes.contact.title}>
@@ -37,5 +65,177 @@ import { routes } from "../routes";
 				</div>
 			</div>
 		</section>
+
+		<section class="bg-surface">
+			<div
+				class="mx-auto grid w-full max-w-content grid-cols-[minmax(0,472fr)_minmax(0,712fr)] items-start gap-24 px-4 py-28 sm:px-6 max-lg:grid-cols-1 max-lg:gap-10 max-md:py-16"
+			>
+				<div class="flex flex-col gap-10 max-lg:contents">
+					<div class="flex flex-col items-start gap-6">
+						<Badge>Elérhetőségek</Badge>
+						<h2 class="font-heading text-[3rem]/[1.2] font-normal tracking-[-0.02em] text-text max-md:text-[2rem]/[1.2]">Keressen minket.</h2>
+						<Divider />
+					</div>
+
+					<ul class="flex flex-col gap-6">
+						{
+							contactDetails.map((detail) => (
+								<li class="flex items-center gap-4">
+									<span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary-subtle">
+										<img src={detail.icon} width="22" height="22" alt="" />
+									</span>
+									<div class="flex min-w-0 flex-col gap-0.5">
+										<span class="text-[0.875rem]/5 text-text-muted">{detail.label}</span>
+										{detail.href ? (
+											<a
+												href={detail.href}
+												class="w-fit text-[1.125rem]/6.5 font-medium break-words text-text transition-colors duration-200 hover:text-primary-hover motion-reduce:transition-none"
+											>
+												{detail.value}
+											</a>
+										) : (
+											<span class="text-[1.125rem]/6.5 font-medium break-words text-text">{detail.value}</span>
+										)}
+									</div>
+								</li>
+							))
+						}
+					</ul>
+
+					<div class="rounded-[28px] bg-surface-muted p-10 max-lg:order-last max-sm:p-6">
+						<h3 class="font-heading text-[1.75rem]/8.5 font-medium tracking-[-0.01em] text-text">Számlázási és céginformációk</h3>
+						<table class="mt-5 w-full">
+							<tbody>
+								{
+									companyDetails.map((detail) => (
+										<tr class="border-t border-border-strong">
+											<th
+												scope="row"
+												class="w-37.5 py-3.5 pr-4 text-left align-top text-[0.9375rem]/5.5 font-normal text-text-muted max-sm:w-2/5"
+											>
+												{detail.label}
+											</th>
+											<td class="py-3.5 align-top text-[0.9375rem]/5.5 font-medium break-words text-text">{detail.value}</td>
+										</tr>
+									))
+								}
+							</tbody>
+						</table>
+					</div>
+				</div>
+
+				<div>
+					<form
+						method="post"
+						action={formEndpoint}
+						data-contact-form
+						class="flex flex-col gap-6 rounded-[28px] bg-surface-muted p-12 max-sm:p-6"
+					>
+						<input type="hidden" name="apiKey" value={formApiKey} />
+						<input type="hidden" name="subject" value="Új ajánlatkérés a weboldalról" />
+						<div class="absolute -left-[9999px]" aria-hidden="true">
+							<input type="text" name="honeypot" tabindex="-1" autocomplete="off" />
+						</div>
+
+						<FormField id="name" name="Teljes név" label="Teljes név" placeholder="Kovács Anna" autocomplete="name" required />
+						<FormField
+							type="email"
+							id="email"
+							name="E-mail-cím"
+							label="E-mail-cím"
+							placeholder="nev@pelda.hu"
+							autocomplete="email"
+							help="Erre a címre küldjük az ajánlatot."
+							required
+						/>
+						<FormField
+							type="tel"
+							id="phone"
+							name="Telefonszám"
+							label="Telefonszám (nem kötelező)"
+							placeholder="+36 30 123 4567"
+							autocomplete="tel"
+							help="Ha telefonon egyszerűbb, visszahívjuk."
+						/>
+						<FormField type="select" id="topic" name="Téma" label="Miben segíthetünk?" options={topicOptions} required />
+						<FormField
+							type="textarea"
+							id="message"
+							name="Üzenet"
+							label="Üzenet"
+							placeholder="Hány ablakról, milyen árnyékolóról van szó?"
+							required
+						/>
+
+						<div class="flex items-start gap-3">
+							<span class="relative inline-flex size-6 shrink-0">
+								<input
+									id="privacy"
+									name="Adatkezelési tájékoztató"
+									value="Elfogadva"
+									type="checkbox"
+									required
+									class="peer size-6 cursor-pointer appearance-none rounded-[6px] border-[1.5px] border-border-inverse bg-surface transition-[background-color,border-color,box-shadow] duration-200 checked:border-primary checked:bg-primary focus-visible:shadow-[0_0_0_2px_var(--color-surface),0_0_0_5px_var(--color-primary)] focus-visible:outline-none motion-reduce:transition-none"
+								/>
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+									class="pointer-events-none absolute inset-0 size-6 text-text-inverse opacity-0 peer-checked:opacity-100"
+								>
+									<path d="M6.5 12.5l3.5 3.5 7.5-8"></path>
+								</svg>
+							</span>
+							<label for="privacy" class="cursor-pointer text-[0.9375rem]/6 text-text-body">
+								Elolvastam és elfogadom az <a href={routes.privacy.path} class="text-primary-hover underline">Adatkezelési tájékoztatót</a>.
+							</label>
+						</div>
+
+						<p data-contact-error hidden role="alert" class="text-[0.9375rem]/6 font-medium text-danger">
+							Nem sikerült elküldeni az üzenetet. Kérjük, írjon nekünk e-mailben.
+						</p>
+
+						<div class="flex items-center gap-4">
+							<Button type="submit" class="disabled:pointer-events-none disabled:opacity-60">Üzenet küldése</Button>
+							<span
+								data-contact-spinner
+								hidden
+								aria-hidden="true"
+								class="block size-6 animate-spin rounded-full border-[3px] border-primary-subtle border-t-primary motion-reduce:animate-none"
+							></span>
+							<span data-contact-status role="status" class="sr-only"></span>
+						</div>
+
+						<p class="text-[0.875rem]/5 text-text-muted">A választ e-mailben küldjük. Adatait csak az ajánlathoz használjuk.</p>
+					</form>
+
+					<div
+						data-contact-success
+						hidden
+						tabindex="-1"
+						role="status"
+						class="flex flex-col items-start gap-6 rounded-[28px] bg-surface-muted p-12 outline-none max-sm:p-6"
+					>
+						<span class="flex size-16 items-center justify-center rounded-full bg-primary-subtle">
+							<img src="/contact/icon-success.svg" width="28" height="28" alt="" />
+						</span>
+						<div class="flex flex-col gap-3">
+							<h2 class="font-heading text-[2rem]/10 font-medium tracking-[-0.01em] text-text max-sm:text-[1.5rem]/8">Köszönjük az üzenetét!</h2>
+							<p class="max-w-120 text-[1.125rem]/7.5 text-text-body">
+								Szakértőnk hamarosan felveszi Önnel a kapcsolatot, a választ e-mailben küldjük.
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
 	</main>
+
+	<script>
+		import "../scripts/contact-form";
+	</script>
 </Base>

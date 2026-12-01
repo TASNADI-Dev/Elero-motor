@@ -46,6 +46,8 @@
 	--color-gray-800: #2d2d30;
 	--color-gray-900: #18181a;
 
+	--color-red-500: #d70015;
+
 	/* Semantic colors: mapped to the base palette, named by purpose. */
 	--color-primary: var(--color-blue-500);
 	--color-primary-hover: var(--color-blue-600);
@@ -66,6 +68,8 @@
 	--color-text-link: var(--color-blue-500);
 
 	--color-border-strong: var(--color-gray-200);
+
+	--color-danger: var(--color-red-500);
 	--color-border-inverse: var(--color-gray-500);
 
 	--color-shadow: var(--color-black);

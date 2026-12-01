@@ -8,6 +8,7 @@ import Divider from "../components/Divider.astro";
 import FeatureCard from "../components/FeatureCard.astro";
 import Footer from "../components/Footer.astro";
 import FooterLink from "../components/FooterLink.astro";
+import FormField from "../components/FormField.astro";
 import MadeInGermany from "../components/MadeInGermany.astro";
 import Nav from "../components/Nav.astro";
 import NavLink from "../components/NavLink.astro";
@@ -102,6 +103,32 @@ const buttonSizes = ["large", "small"] as const;
 				<h2 class="font-heading text-3xl">Divider</h2>
 				<div class="mt-8">
 					<Divider />
+				</div>
+			</section>
+			<section class="mt-16">
+				<h2 class="font-heading text-3xl">Form field</h2>
+				<div class="mt-8 grid max-w-xl grid-cols-1 gap-6 rounded-[28px] bg-surface-muted p-8">
+					<FormField id="guide-text" name="guide-text" label="Teljes név" placeholder="Kovács Anna" required />
+					<FormField
+						type="email"
+						id="guide-email" name="guide-email"
+						label="E-mail-cím"
+						placeholder="nev@pelda.hu"
+						help="Erre a címre küldjük az ajánlatot."
+						required
+					/>
+					<FormField type="tel" id="guide-tel" name="guide-tel" label="Telefonszám (nem kötelező)" placeholder="+36 30 123 4567" />
+					<FormField
+						type="select"
+						id="guide-select" name="guide-select"
+						label="Miben segíthetünk?"
+						options={[
+							{ value: "ajanlatkeres", label: "Ajánlatkérés" },
+							{ value: "egyeb", label: "Egyéb" },
+						]}
+						required
+					/>
+					<FormField type="textarea" id="guide-textarea" name="guide-textarea" label="Üzenet" placeholder="Hány ablakról, milyen árnyékolóról van szó?" required />
 				</div>
 			</section>
 			<section class="mt-16">

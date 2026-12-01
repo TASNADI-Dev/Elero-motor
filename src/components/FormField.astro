@@ -1,0 +1,80 @@
+---
+type Option = { value: string; label: string };
+type Props = {
+	type?: "text" | "email" | "tel" | "textarea" | "select";
+	id: string;
+	name: string;
+	label: string;
+	required?: boolean;
+	placeholder?: string;
+	help?: string;
+	autocomplete?: string;
+	options?: Option[];
+	class?: string;
+};
+
+const { type = "text", id, name, label, required = false, placeholder, help, autocomplete, options = [], class: className } = Astro.props;
+const helpId = help ? `${id}-help` : undefined;
+
+const control = [
+	"w-full rounded-[12px] border border-border-inverse bg-surface px-4.5 font-sans text-base/6 text-text",
+	"placeholder:text-text-muted",
+	"transition-[border-color,box-shadow] duration-200 motion-reduce:transition-none",
+	"focus-visible:border-primary focus-visible:outline-none focus-visible:shadow-[0_0_0_2px_var(--color-surface),0_0_0_5px_var(--color-primary)]",
+];
+---
+
+<div class:list={["flex flex-col gap-2", className]}>
+	<label for={id} class="flex gap-1 text-[0.9375rem]/5 font-medium text-text">
+		{label}
+		{required && <span class="text-danger" aria-hidden="true">*</span>}
+	</label>
+
+	{
+		type === "textarea" ? (
+			<textarea
+				id={id}
+				name={name}
+				required={required}
+				placeholder={placeholder}
+				aria-describedby={helpId}
+				class:list={[control, "min-h-40 resize-y py-4"]}
+			/>
+		) : type === "select" ? (
+			<div class="relative">
+				<select
+					id={id}
+					name={name}
+					required={required}
+					autocomplete={autocomplete}
+					aria-describedby={helpId}
+					class:list={[control, "h-14 cursor-pointer appearance-none pr-12"]}
+				>
+					{options.map((option) => (
+						<option value={option.value}>{option.label}</option>
+					))}
+				</select>
+				<img
+					src="/global/icon-chevron-down.svg"
+					width="20"
+					height="20"
+					alt=""
+					class="pointer-events-none absolute top-1/2 right-4.5 size-5 -translate-y-1/2"
+				/>
+			</div>
+		) : (
+			<input
+				id={id}
+				name={name}
+				type={type}
+				required={required}
+				placeholder={placeholder}
+				autocomplete={autocomplete}
+				aria-describedby={helpId}
+				class:list={[control, "h-14"]}
+			/>
+		)
+	}
+
+	{help && <p id={helpId} class="text-[0.875rem]/5 text-text-muted">{help}</p>}
+</div>
