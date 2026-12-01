@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Badge from "../components/Badge.astro";
+import CtaBanner from "../components/CtaBanner.astro";
 import Divider from "../components/Divider.astro";
 import { routes } from "../routes";
 import { imageUrl } from "../sanity/image";
@@ -222,6 +223,14 @@ const reasons = [
 				</section>
 			)
 		}
+
+		<CtaBanner
+			title="Tervezzük meg együtt."
+			text="Személyes tanácsadás, felméréstől a beüzemelésig."
+			buttonLabel="Kapcsolatfelvétel"
+			href={routes.contact.path}
+			image={{ src: "/global/cta-bg.webp", alt: "Az elero irodaháza borús ég alatt" }}
+		/>
 	</main>
 
 	<script>
