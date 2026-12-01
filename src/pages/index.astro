@@ -309,7 +309,7 @@ const repeatedFrom = stripItems.length - 2;
 								class="group/play absolute inset-0 cursor-pointer focus-visible:shadow-[inset_0_0_0_3px_var(--color-primary)] focus-visible:outline-none"
 							>
 								<img
-									src="/home/about-building.jpg"
+									src="/global/about-building.jpg"
 									width="1924"
 									height="603"
 									alt="Videó lejátszása: az elero bemutatkozó videója"
@@ -318,7 +318,7 @@ const repeatedFrom = stripItems.length - 2;
 								/>
 								<span class="absolute inset-0 bg-surface-dark/45" aria-hidden="true"></span>
 								<img
-									src="/home/icon-play.svg"
+									src="/global/icon-play.svg"
 									width="48"
 									height="48"
 									alt=""
@@ -350,7 +350,7 @@ const repeatedFrom = stripItems.length - 2;
 						</div>
 						<div class="relative min-h-96 flex-1 overflow-hidden rounded-[4px] max-sm:min-h-80">
 							<img
-								src="/home/about-building.jpg"
+								src="/global/about-building.jpg"
 								width="1924"
 								height="603"
 								alt="Az elero irodaháza alkonyatkor, megvilágított ablakokkal"
@@ -408,19 +408,7 @@ const repeatedFrom = stripItems.length - 2;
 	</main>
 
 	<script>
-		// Home about video: swaps the poster for the YouTube player (autoplay) only when the poster is clicked.
-		const video = document.querySelector<HTMLElement>("[data-video]");
-		video?.querySelector("button")?.addEventListener("click", () => {
-			const frame = document.createElement("iframe");
-			frame.src = video.dataset.videoSrc ?? "";
-			frame.title = "Az elero bemutatkozó videója";
-			frame.allow = "autoplay; encrypted-media; picture-in-picture; web-share";
-			frame.referrerPolicy = "strict-origin-when-cross-origin";
-			frame.allowFullscreen = true;
-			frame.className = "absolute inset-0 size-full";
-			video.replaceChildren(frame);
-			frame.focus();
-		});
+		import "../scripts/video-poster";
 	</script>
 
 	<script>
