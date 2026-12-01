@@ -6,13 +6,17 @@ import CtaBanner from "../components/CtaBanner.astro";
 import MadeInGermany from "../components/MadeInGermany.astro";
 import ReferenceCard from "../components/ReferenceCard.astro";
 import VideoCard from "../components/VideoCard.astro";
-import { routes } from "../routes";
+import { productPath, routes } from "../routes";
 import { imageUrl } from "../sanity/image";
-import { getHomeReferences, getLatestVideos } from "../sanity/queries";
+import { getHomeReferences, getLatestVideos, getProductsByCategory } from "../sanity/queries";
 import { getYoutubeId, getYoutubeThumbnail } from "../utils/youtube";
 
 const references = await getHomeReferences(3);
 const videos = await getLatestVideos(3);
+
+// The hotspot product ("TempoSon-868 Slide") is a Sanity product; without it the hotspot links to the controls page.
+const hotspotProduct = (await getProductsByCategory("controls")).find((product) => product.slug === "temposon-868-slide");
+const hotspotHref = hotspotProduct ? productPath({ category: "controls", slug: hotspotProduct.slug }) : routes.controls.path;
 
 const productCards = [
 	{
@@ -187,7 +191,7 @@ const repeatedFrom = stripItems.length - 2;
 					<p class="max-w-76 text-xl/7.5 text-text-body max-sm:max-w-44 max-sm:text-[1.0625rem]/7">
 						Személyre szabott tanácsadás, a helyszíni felméréstől a teljes beüzemelésig.
 					</p>
-					<Button href="#">Termék megtekintése</Button>
+					<Button href={hotspotHref}>Termék megtekintése</Button>
 				</div>
 			</div>
 
@@ -227,7 +231,7 @@ const repeatedFrom = stripItems.length - 2;
 							<p class="text-[0.8125rem]/[1.25] font-medium text-text-muted">Időzítős kézi távirányító</p>
 						</div>
 						<a
-							href="#"
+							href={hotspotHref}
 							class="text-[0.875rem]/[1.25] font-bold text-text-link underline underline-offset-2 after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
 						>
 							Megnézem
