@@ -11,6 +11,9 @@ interface Props {
 const SITE_TITLE = "elero";
 const { title, description } = Astro.props;
 const fullTitle = `${title} | ${SITE_TITLE}`;
+// Same form as the sitemap URLs: the public origin plus the path with a trailing slash.
+const canonicalPath = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonicalUrl = new URL(canonicalPath, Astro.site);
 ---
 
 <!doctype html>
@@ -21,6 +24,7 @@ const fullTitle = `${title} | ${SITE_TITLE}`;
 		<link rel="icon" type="image/svg+xml" href="/global/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{fullTitle}</title>
+		<link rel="canonical" href={canonicalUrl} />
 		{description && <meta name="description" content={description} />}
 	</head>
 	<body class="font-sans">

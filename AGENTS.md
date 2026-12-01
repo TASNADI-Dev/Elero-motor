@@ -27,6 +27,10 @@ Whenever the user refers to the Figma design, the design file is: https://www.fi
 * **Every New Page:** Follow this pattern for every new page, (the page name is Hungarian). The home page uses the descriptive title, not just the brand name.
 * **Dashes:** The page name follows the dash rule above (no em dash `—`).
 
+## README
+
+* **Keep The Tech Stack Current:** `README.md` lists the main tech stack (framework, styling, CMS, major libraries such as Swiper). Whenever the tech stack changes (a major tool or library is added, replaced or removed), update the Tech stack section of `README.md` in the same change. Minor dependencies are not listed there.
+
 ## Design System & Styling Rules
 
 * **Tailwind Configuration:** Define custom colors and fonts in `src/styles/global.css` via `@theme` (Tailwind v4). Do not add a `tailwind.config.mjs`.
