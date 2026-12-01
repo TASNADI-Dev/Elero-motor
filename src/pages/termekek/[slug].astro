@@ -1,15 +1,31 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { getProductSlugs } from "../../sanity/queries";
+import ProductHero from "../../components/ProductHero.astro";
+import { imageUrl } from "../../sanity/image";
+import { getProductDetails } from "../../sanity/queries";
 
 export async function getStaticPaths() {
-	const products = await getProductSlugs();
-	return products.map(({ slug, title }) => ({ params: { slug }, props: { title } }));
+	const products = await getProductDetails();
+	return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
 }
 
-const { title } = Astro.props;
+const { product } = Astro.props;
+
+// The main image comes first, followed by the extra gallery images in their Studio order.
+const images = [product.image, ...(product.gallery ?? [])].map((image) => ({
+	src: imageUrl(image, 1200),
+	alt: image.alt || product.title,
+}));
 ---
 
-<Base title={title}>
-	<main></main>
+<Base title={product.title}>
+	<main>
+		<ProductHero
+			title={product.title}
+			productType={product.productType}
+			intro={product.shortDescription}
+			images={images}
+			technicalDataUrl={product.technicalDataUrl}
+		/>
+	</main>
 </Base>

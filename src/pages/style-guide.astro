@@ -9,6 +9,8 @@ import FooterLink from "../components/FooterLink.astro";
 import MadeInGermany from "../components/MadeInGermany.astro";
 import Nav from "../components/Nav.astro";
 import NavLink from "../components/NavLink.astro";
+import ProductGallery from "../components/ProductGallery.astro";
+import ProductHero from "../components/ProductHero.astro";
 import ProductCard from "../components/ProductCard.astro";
 import ReferenceCard from "../components/ReferenceCard.astro";
 import VideoCard from "../components/VideoCard.astro";
@@ -157,6 +159,34 @@ const buttonSizes = ["large", "small"] as const;
 						/>
 					</li>
 				</ul>
+			</section>
+			<section class="mt-16">
+				<h2 class="font-heading text-3xl">Product gallery</h2>
+				<div class="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2">
+					<ProductGallery
+						images={[
+							{ src: "/home/hotspot-temposon.jpg", alt: "Fehér TempoSon 868 kézi távirányító" },
+							{ src: "/home/products-motors.jpg", alt: "Elero motorok" },
+							{ src: "/home/about-building.jpg", alt: "Az Elero irodaháza" },
+						]}
+					/>
+					<ProductGallery images={[{ src: "/home/hotspot-temposon.jpg", alt: "Fehér TempoSon 868 kézi távirányító" }]} />
+				</div>
+			</section>
+			<section class="mt-16">
+				<h2 class="font-heading text-3xl">Product hero</h2>
+				<div class="mt-8">
+					<ProductHero
+						title="RolTop M10-868"
+						productType="Redőnymotor"
+						intro="Prémium, beépített rádióvevős redőnymotor 20 kg-os palástig. Extra halk működés és kétirányú akadályérzékelés."
+						images={[
+							{ src: "/home/hotspot-temposon.jpg", alt: "Fehér TempoSon 868 kézi távirányító" },
+							{ src: "/home/products-motors.jpg", alt: "Elero motorok" },
+						]}
+						technicalDataUrl="#"
+					/>
+				</div>
 			</section>
 			<section class="mt-16">
 				<h2 class="font-heading text-3xl">Video card</h2>

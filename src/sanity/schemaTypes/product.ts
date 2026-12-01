@@ -134,6 +134,13 @@ export const product = defineType({
 				}),
 			],
 		}),
+		defineField({
+			name: 'technicalDataFile',
+			title: 'Műszaki adatlap (PDF)',
+			type: 'file',
+			description: 'A termék műszaki adatlapja PDF-ben. A „Műszaki adatok” legördülő alatt jelenik meg letölthető fájlként. Csak akkor töltsd fel, ha van a termékhez.',
+			options: { accept: 'application/pdf' },
+		}),
 	],
 	preview: {
 		select: { title: 'title', productType: 'productType', media: 'image' },

@@ -1,0 +1,49 @@
+---
+import Badge from "./Badge.astro";
+import Button from "./Button.astro";
+import ProductGallery from "./ProductGallery.astro";
+import { routes } from "../routes";
+
+type Props = {
+	title: string;
+	productType: string;
+	intro: string;
+	images: { src: string; alt: string }[];
+	technicalDataUrl?: string | null;
+};
+
+const { title, productType, intro, images, technicalDataUrl } = Astro.props;
+---
+
+<section class="relative isolate overflow-hidden bg-surface-dark text-text-inverse">
+	<div
+		class="mx-auto grid w-full max-w-content grid-cols-2 items-center gap-12 px-4 pt-36 pb-24 sm:px-6 max-lg:grid-cols-1 max-lg:gap-10 max-lg:pt-28 max-lg:pb-16"
+	>
+		<div class="flex max-w-155 flex-col items-start gap-6">
+			<Badge class="animate-load-rise motion-reduce:animate-none">{productType}</Badge>
+			<h1
+				class="animate-load-rise font-heading text-[5.5rem]/23 font-medium tracking-[-0.02em] break-words [animation-delay:150ms] motion-reduce:animate-none max-lg:text-[4rem]/17 max-sm:text-[2.5rem]/11"
+			>
+				{title}
+			</h1>
+			<p class="max-w-140 animate-load-rise text-xl/7.5 font-bold text-text-inverse-muted [animation-delay:450ms] motion-reduce:animate-none">
+				{intro}
+			</p>
+			<div class="flex flex-wrap items-center gap-3 animate-load-rise [animation-delay:600ms] motion-reduce:animate-none">
+				<Button href={routes.contact.path}>Ajánlatkérés</Button>
+				{
+					technicalDataUrl && (
+						<Button variant="secondary" href={technicalDataUrl} target="_blank" rel="noopener">
+							Műszaki adatlap (PDF)
+						</Button>
+					)
+				}
+			</div>
+		</div>
+
+		<ProductGallery
+			images={images}
+			class="max-w-150 animate-load-rise justify-self-end [animation-delay:280ms] motion-reduce:animate-none max-lg:order-first max-lg:justify-self-start"
+		/>
+	</div>
+</section>

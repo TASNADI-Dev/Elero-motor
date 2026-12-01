@@ -64,7 +64,30 @@ export const getProductsByCategory = (category: "motors" | "controls") =>
 		{ category },
 	);
 
-export const getProductSlugs = () =>
-	sanityClient.fetch<{ slug: string; title: string }[]>(
-		`*[_type == "product" && defined(slug.current)]{ "slug": slug.current, title }`,
+type SanityImage = { alt?: string; asset: { _ref: string; _type: "reference" } };
+
+export type ProductDetail = {
+	_id: string;
+	title: string;
+	slug: string;
+	productType: string;
+	shortDescription: string;
+	image: SanityImage;
+	gallery: SanityImage[] | null;
+	technicalDataUrl: string | null;
+};
+
+// Every product with the fields the detail pages need, used to generate the static detail pages.
+export const getProductDetails = () =>
+	sanityClient.fetch<ProductDetail[]>(
+		`*[_type == "product" && defined(slug.current) && defined(image.asset)]{
+			_id,
+			title,
+			"slug": slug.current,
+			productType,
+			shortDescription,
+			image,
+			"gallery": gallery[defined(asset)],
+			"technicalDataUrl": technicalDataFile.asset->url
+		}`,
 	);
