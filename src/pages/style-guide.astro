@@ -241,7 +241,14 @@ const buttonSizes = ["large", "small"] as const;
 			</section>
 			<section class="mt-16">
 				<h2 class="font-heading text-3xl">Main nav</h2>
-				<div class="mt-8 rounded-2xl bg-surface-dark pb-4">
+				<div class="relative mt-8 h-80 rounded-2xl">
+					<div class="absolute inset-0 overflow-hidden rounded-2xl bg-surface-dark">
+						<img src="/home/hero-bg.jpg" alt="" class="size-full object-cover object-[75%_center]" />
+						<div
+							class="absolute inset-0 bg-[linear-gradient(65deg,color-mix(in_srgb,var(--color-surface-dark)_92%,transparent)_46.8%,color-mix(in_srgb,var(--color-surface-dark)_55%,transparent)_66.8%,transparent_83.4%)]"
+						>
+						</div>
+					</div>
 					<Nav />
 				</div>
 			</section>
