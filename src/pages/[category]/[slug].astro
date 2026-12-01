@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Badge from "../../components/Badge.astro";
 import Button from "../../components/Button.astro";
+import CtaBanner from "../../components/CtaBanner.astro";
 import FeatureCard from "../../components/FeatureCard.astro";
 import ProductGallery from "../../components/ProductGallery.astro";
 import RichTextSpans from "../../components/RichTextSpans.astro";
@@ -238,5 +239,13 @@ const rows = (specs ?? []).filter((spec) => spec.label?.trim() && spec.value?.tr
 				</section>
 			)
 		}
+
+		<CtaBanner
+			title="Tervezzük meg együtt."
+			text="Személyes tanácsadás, felméréstől a beüzemelésig."
+			buttonLabel="Kapcsolatfelvétel"
+			href={routes.contact.path}
+			image={{ src: "/global/cta-bg.webp", alt: "Az Elero irodaháza borús ég alatt" }}
+		/>
 	</main>
 </Base>
