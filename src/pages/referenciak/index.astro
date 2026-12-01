@@ -4,5 +4,37 @@ import { routes } from "../../routes";
 ---
 
 <Base title={routes.references.title}>
-	<main></main>
+	<main>
+		<!-- At least 80svh tall, but never taller than 47.5rem (760px) unless the content itself needs more room. -->
+		<section class="relative isolate flex min-h-[min(80svh,47.5rem)] flex-col justify-end overflow-hidden bg-surface-dark text-text-inverse">
+			<div class="absolute inset-0 -z-10">
+				<img
+					src="/references/hero-bg.jpg"
+					width="880"
+					height="550"
+					alt="Jacht a tengeren, kilátás egy erkélyről"
+					fetchpriority="high"
+					class="size-full animate-load-settle object-cover motion-reduce:animate-none"
+				/>
+				<div
+					class="absolute inset-0 bg-[linear-gradient(65deg,color-mix(in_srgb,var(--color-surface-dark)_92%,transparent)_46.8%,color-mix(in_srgb,var(--color-surface-dark)_55%,transparent)_66.8%,transparent_83.4%)] max-md:bg-none max-md:bg-surface-dark/80"
+				>
+				</div>
+			</div>
+
+			<div class="mx-auto flex w-full max-w-content flex-col px-4 pt-32 pb-24 sm:px-6">
+				<div class="flex flex-col gap-6">
+					<h1 class="font-heading text-[5.5rem]/23 font-medium tracking-[-0.02em] max-lg:text-[4rem]/17 max-sm:text-[2.5rem]/11">
+						<span class="block animate-load-rise [animation-delay:150ms] motion-reduce:animate-none">Ahol már</span>
+						<span class="block animate-load-rise [animation-delay:280ms] motion-reduce:animate-none">Elero dolgozik.</span>
+					</h1>
+					<p
+						class="max-w-140 animate-load-rise text-xl/7.5 font-bold text-text-inverse-muted [animation-delay:450ms] motion-reduce:animate-none"
+					>
+						Szállodák, iskolák, kórházak és lakóépületek, ahol a motorjaink nap mint nap halkan mozgatják az árnyékolókat.
+					</p>
+				</div>
+			</div>
+		</section>
+	</main>
 </Base>
