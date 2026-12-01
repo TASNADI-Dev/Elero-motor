@@ -6,7 +6,7 @@ import FeatureCard from "../../components/FeatureCard.astro";
 import ProductGallery from "../../components/ProductGallery.astro";
 import RichTextSpans from "../../components/RichTextSpans.astro";
 import { imageUrl } from "../../sanity/image";
-import { routes } from "../../routes";
+import { productCategoryRoutes, productPath, routes } from "../../routes";
 import ProductCard from "../../components/ProductCard.astro";
 import { getProductDetails } from "../../sanity/queries";
 import type { RichTextBlock } from "../../sanity/queries";
@@ -16,7 +16,8 @@ export async function getStaticPaths() {
 	const RELATED_PRODUCT_COUNT = 4;
 	const products = await getProductDetails();
 	return products.map((product) => ({
-		params: { slug: product.slug },
+		// The category folder is the Hungarian category path without its leading slash (e.g. "motorok").
+		params: { category: productCategoryRoutes[product.category].path.slice(1), slug: product.slug },
 		props: {
 			product,
 			// Other products of the same category as this one.
@@ -29,7 +30,7 @@ export async function getStaticPaths() {
 
 const { product, relatedProducts } = Astro.props;
 const { description, specs } = product;
-const categoryRoute = product.category === "controls" ? routes.controls : routes.motors;
+const categoryRoute = productCategoryRoutes[product.category];
 
 // The main image comes first, followed by the extra gallery images in their Studio order.
 const images = [product.image, ...(product.gallery ?? [])].map((image) => ({
@@ -226,7 +227,7 @@ const rows = (specs ?? []).filter((spec) => spec.label?.trim() && spec.value?.tr
 										title={related.title}
 										productType={related.productType}
 										description={related.shortDescription}
-										href={`${routes.products.path}/${related.slug}`}
+										href={productPath(related)}
 										image={{ src: imageUrl(related.image, 600), alt: related.image.alt }}
 										class="w-full"
 									/>

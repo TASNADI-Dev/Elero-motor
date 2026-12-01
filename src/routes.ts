@@ -7,7 +7,15 @@ export const routes = {
 	videos: { path: "/videok", title: "Videók" },
 	references: { path: "/referenciak", title: "Referenciák" },
 	contact: { path: "/kapcsolat", title: "Kapcsolat" },
-	products: { path: "/termekek", title: "Termékek" },
 	privacy: { path: "/adatvedelmi-tajekoztato", title: "Adatvédelmi tájékoztató" },
 	imprint: { path: "/impresszum", title: "Impresszum" },
 } as const;
+
+// Product detail pages live under their category page (e.g. /motorok/roltop-m10-868), so the folder follows the "category" field in Sanity.
+export const productCategoryRoutes = {
+	motors: routes.motors,
+	controls: routes.controls,
+} as const;
+
+export const productPath = (product: { category: keyof typeof productCategoryRoutes; slug: string }) =>
+	`${productCategoryRoutes[product.category].path}/${product.slug}`;

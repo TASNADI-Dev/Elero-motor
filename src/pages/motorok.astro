@@ -5,7 +5,7 @@ import Button from "../components/Button.astro";
 import CtaBanner from "../components/CtaBanner.astro";
 import MadeInGermany from "../components/MadeInGermany.astro";
 import ProductCard from "../components/ProductCard.astro";
-import { routes } from "../routes";
+import { productPath, routes } from "../routes";
 import { imageUrl } from "../sanity/image";
 import { getProductsByCategory } from "../sanity/queries";
 
@@ -79,7 +79,7 @@ const products = await getProductsByCategory("motors");
 										title={product.title}
 										productType={product.productType}
 										description={product.shortDescription}
-										href={`${routes.products.path}/${product.slug}`}
+										href={productPath({ category: "motors", slug: product.slug })}
 										image={{ src: imageUrl(product.image, 600), alt: product.image.alt }}
 										class="w-full"
 									/>

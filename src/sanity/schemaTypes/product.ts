@@ -30,7 +30,7 @@ export const product = defineType({
 			name: 'slug',
 			title: 'URL-cím',
 			type: 'slug',
-			description: 'A részletoldal webcíme. A „Generálás” gomb a terméknévből készíti (ékezetek nélkül).',
+			description: 'A részletoldal webcímének utolsó szakasza (a mappát a kategória adja). A „Generálás” gomb a terméknévből készíti (ékezetek nélkül).',
 			options: { source: 'title', maxLength: 96, slugify },
 			validation: (rule) => rule.required().error('Az URL-cím kitöltése kötelező.'),
 		}),
@@ -38,11 +38,11 @@ export const product = defineType({
 			name: 'category',
 			title: 'Kategória',
 			type: 'string',
-			description: 'Ez dönti el, melyik csoportban jelenik meg a termék a Termékek oldalon.',
+			description: 'Ez dönti el, melyik oldalon jelenik meg a termék (Motorok vagy Vezérlések), és milyen mappában lesz a webcíme (pl. /motorok/terméknév).',
 			options: {
 				list: [
 					{ title: 'Motorok', value: 'motors' },
-					{ title: 'Vezérlések és távirányítók', value: 'controls' },
+					{ title: 'Vezérlések', value: 'controls' },
 				],
 				layout: 'radio',
 			},
