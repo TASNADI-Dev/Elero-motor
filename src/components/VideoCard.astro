@@ -5,39 +5,62 @@ type Props = Omit<HTMLAttributes<"article">, "title"> & {
 	title: string;
 	videoId: string;
 	thumbnail: string | null;
+	// Fallback poster used when `thumbnail` does not exist for the video (e.g. no maxresdefault).
+	fallbackThumbnail?: string;
+	// "row": poster beside the title in a grey card. "stacked": poster with the title below. "featured": large stacked variant with a big title.
+	variant?: "row" | "stacked" | "featured";
 };
 
-const { title, videoId, thumbnail, class: className, ...rest } = Astro.props;
+const { title, videoId, thumbnail, fallbackThumbnail, variant = "row", class: className, ...rest } = Astro.props;
+
+const isRow = variant === "row";
+const Heading = variant === "featured" ? "h2" : "h3";
+
+const cardClasses = {
+	row: "items-center gap-3 rounded-[20px] bg-surface-muted p-2 transition-shadow duration-300 has-[button:focus-visible]:shadow-[0_0_0_2px_var(--color-surface),0_0_0_5px_var(--color-primary)] data-playing:flex-col data-playing:items-stretch motion-reduce:transition-none",
+	stacked: "flex-col items-stretch gap-4",
+	featured: "flex-col items-stretch gap-4",
+};
+
+const frameClasses = {
+	row: "h-39 w-63 rounded-[12px] group-data-playing/card:aspect-video group-data-playing/card:h-auto! group-data-playing/card:w-full! max-sm:h-24 max-sm:w-36",
+	stacked:
+		"aspect-video w-full rounded-[16px] transition-shadow duration-300 group-has-[button:focus-visible]/card:shadow-[0_0_0_2px_var(--color-surface),0_0_0_5px_var(--color-primary)] motion-reduce:transition-none",
+	featured:
+		"aspect-video w-full rounded-[28px] transition-shadow duration-300 group-has-[button:focus-visible]/card:shadow-[0_0_0_2px_var(--color-surface),0_0_0_5px_var(--color-primary)] max-sm:rounded-[16px] motion-reduce:transition-none",
+};
+
+const titleClasses = {
+	row: "flex-1 text-[1.25rem]/[1.2] group-data-playing/card:px-1 group-data-playing/card:pb-1 max-sm:text-[1.0625rem]/[1.2]",
+	stacked: "text-[1.25rem]/6.5",
+	featured: "text-[2rem]/10 tracking-[-0.01em] max-sm:text-[1.5rem]/8",
+};
 ---
 
 <article
 	data-video-card
 	data-video-id={videoId}
 	data-video-title={title}
-	class:list={[
-		"group/card relative flex items-center gap-3 rounded-[20px] bg-surface-muted p-2 transition-shadow duration-300 has-[button:focus-visible]:shadow-[0_0_0_2px_var(--color-surface),0_0_0_5px_var(--color-primary)] data-playing:flex-col data-playing:items-stretch motion-reduce:transition-none",
-		className,
-	]}
+	class:list={["group/card relative flex", cardClasses[variant], className]}
 	{...rest}
 >
-	<div
-		data-video-frame
-		class="relative isolate h-39 w-63 shrink-0 overflow-hidden rounded-[12px] bg-surface-dark group-data-playing/card:aspect-video group-data-playing/card:h-auto! group-data-playing/card:w-full! max-sm:h-24 max-sm:w-36"
-	>
+	<div data-video-frame class:list={["relative isolate shrink-0 overflow-hidden bg-surface-dark", frameClasses[variant]]}>
 		<!-- The poster is decorative (the title beside it names the video), so the thumbnail's alt text is empty. -->
 		<div data-video-poster class="absolute inset-0">
 			{
 				thumbnail && (
 					<img
 						src={thumbnail}
-						width="320"
-						height="180"
+						width={isRow ? 320 : 1280}
+						height={isRow ? 180 : 720}
 						alt=""
 						loading="lazy"
+						data-fallback-src={fallbackThumbnail}
 						class="absolute inset-0 -z-10 size-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-108 group-has-[button:focus-visible]/card:scale-108 motion-reduce:transition-none motion-reduce:group-hover/card:scale-100 motion-reduce:group-has-[button:focus-visible]/card:scale-100"
 					/>
 				)
 			}
+			{!isRow && <span aria-hidden="true" class="absolute inset-0 -z-10 bg-surface-dark/20"></span>}
 			<span
 				aria-hidden="true"
 				class="absolute top-1/2 left-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-text transition-[scale,background-color,color] duration-300 ease-out group-hover/card:scale-110 group-hover/card:bg-primary group-hover/card:text-text-inverse group-has-[button:focus-visible]/card:scale-110 group-has-[button:focus-visible]/card:bg-primary group-has-[button:focus-visible]/card:text-text-inverse max-sm:size-10 motion-reduce:transition-none motion-reduce:group-hover/card:scale-100 motion-reduce:group-has-[button:focus-visible]/card:scale-100"
@@ -49,8 +72,11 @@ const { title, videoId, thumbnail, class: className, ...rest } = Astro.props;
 		</div>
 	</div>
 
-	<h3
-		class="min-w-0 flex-1 font-heading text-[1.25rem]/[1.2] font-medium text-text transition-colors duration-300 group-hover/card:text-primary group-hover/card:underline group-has-[button:focus-visible]/card:text-primary group-has-[button:focus-visible]/card:underline group-data-playing/card:px-1 group-data-playing/card:pb-1 max-sm:text-[1.0625rem]/[1.2] motion-reduce:transition-none"
+	<Heading
+		class:list={[
+			"min-w-0 font-heading font-medium text-text transition-colors duration-300 group-hover/card:text-primary group-hover/card:underline group-has-[button:focus-visible]/card:text-primary group-has-[button:focus-visible]/card:underline motion-reduce:transition-none",
+			titleClasses[variant],
+		]}
 	>
 		<button
 			type="button"
@@ -59,7 +85,7 @@ const { title, videoId, thumbnail, class: className, ...rest } = Astro.props;
 		>
 			{title}
 		</button>
-	</h3>
+	</Heading>
 </article>
 
 <script>
@@ -69,6 +95,20 @@ const { title, videoId, thumbnail, class: className, ...rest } = Astro.props;
 		card.querySelector("[data-video-poster]")?.classList.remove("hidden");
 		card.removeAttribute("data-playing");
 	};
+
+	// Swaps in the fallback poster when the preferred thumbnail does not exist: YouTube answers with an error or with a 120px-wide grey placeholder.
+	document.querySelectorAll<HTMLImageElement>("[data-video-card] img[data-fallback-src]").forEach((image) => {
+		const fallback = image.dataset.fallbackSrc;
+		if (!fallback) return;
+		const check = () => {
+			if (image.naturalWidth > 120) return;
+			image.removeAttribute("data-fallback-src");
+			image.src = fallback;
+		};
+		image.addEventListener("load", check, { once: true });
+		image.addEventListener("error", check, { once: true });
+		if (image.complete && image.src) check();
+	});
 
 	document.querySelectorAll<HTMLElement>("[data-video-card]").forEach((card) => {
 		card.querySelector("button")?.addEventListener("click", () => {

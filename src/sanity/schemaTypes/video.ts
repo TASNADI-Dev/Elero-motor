@@ -30,7 +30,8 @@ export const video = defineType({
 			name: 'featured',
 			title: 'Kiemelt videó',
 			type: 'boolean',
-			description: 'Bekapcsolva a videó kiemeltként jelölődik meg.',
+			description:
+				'Bekapcsolva a videó a Videók oldalon nagyban, kiemelten jelenik meg. Egyszerre csak egy videó lehet kiemelt: ha többet is bekapcsol, csak a legutóbb létrehozott jelenik meg kiemeltként.',
 			initialValue: false,
 		}),
 	],

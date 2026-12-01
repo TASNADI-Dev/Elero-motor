@@ -43,6 +43,18 @@ export const getLatestVideos = (limit = 3) =>
 		{ limit },
 	);
 
+// The video marked as featured ("Kiemelt videó") in the Studio; if several are marked, the most recently created one.
+export const getFeaturedVideo = () =>
+	sanityClient.fetch<VideoSummary | null>(
+		`*[_type == "video" && featured == true && defined(url)] | order(_createdAt desc)[0]{ _id, title, url }`,
+	);
+
+// Every video that is not featured, newest first (the featured one has its own section on the videos page).
+export const getRegularVideos = () =>
+	sanityClient.fetch<VideoSummary[]>(
+		`*[_type == "video" && featured != true && defined(url)] | order(_createdAt desc){ _id, title, url }`,
+	);
+
 export type PartnerSummary = {
 	_id: string;
 	name: string;

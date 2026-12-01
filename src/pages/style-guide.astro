@@ -202,6 +202,30 @@ const buttonSizes = ["large", "small"] as const;
 							<VideoCard title="Video without a thumbnail" videoId="T2MXXW-a-3Y" thumbnail={null} />
 						</li>
 					</ul>
+					<h3 class="mt-12 font-heading text-xl">Stacked</h3>
+					<ul class="mt-4 grid grid-cols-1 gap-8 sm:grid-cols-2">
+						<li>
+							<VideoCard
+								variant="stacked"
+								title="The new Son transmitter generation from elero."
+								videoId="T2MXXW-a-3Y"
+								thumbnail="https://i.ytimg.com/vi/T2MXXW-a-3Y/mqdefault.jpg"
+							/>
+						</li>
+						<li>
+							<VideoCard variant="stacked" title="Video without a thumbnail" videoId="T2MXXW-a-3Y" thumbnail={null} />
+						</li>
+					</ul>
+					<h3 class="mt-12 font-heading text-xl">Featured</h3>
+					<div class="mt-4">
+						<VideoCard
+							variant="featured"
+							title="The new Son transmitter generation from elero."
+							videoId="T2MXXW-a-3Y"
+							thumbnail="https://i.ytimg.com/vi/T2MXXW-a-3Y/maxresdefault.jpg"
+							fallbackThumbnail="https://i.ytimg.com/vi/T2MXXW-a-3Y/hqdefault.jpg"
+						/>
+					</div>
 				</section>
 			<section class="mt-16">
 				<h2 class="font-heading text-3xl">Nav link</h2>
