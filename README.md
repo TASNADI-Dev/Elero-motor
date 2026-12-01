@@ -41,8 +41,6 @@ The Studio is embedded in the site at `/studio`:
 - Locally: http://localhost:4321/studio (with `npm run dev` running)
 - Production: https://elero-motor.hu/studio
 
-Sign in with an account that has been invited to the Sanity project. To get access, ask a project administrator to add you in the project's member settings at [sanity.io/manage](https://www.sanity.io/manage). All Studio text is in Hungarian.
-
 ## Good to know
 
 - The site is **Hungarian only**: all visible content and Sanity Studio text is Hungarian, while code, file names and identifiers stay English.
