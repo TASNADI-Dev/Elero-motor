@@ -4,6 +4,7 @@ import "../styles/global.css";
 import Badge from "../components/Badge.astro";
 import Button from "../components/Button.astro";
 import CtaBanner from "../components/CtaBanner.astro";
+import FeatureCard from "../components/FeatureCard.astro";
 import Footer from "../components/Footer.astro";
 import FooterLink from "../components/FooterLink.astro";
 import MadeInGermany from "../components/MadeInGermany.astro";
@@ -158,6 +159,14 @@ const buttonSizes = ["large", "small"] as const;
 							class="w-full"
 						/>
 					</li>
+				</ul>
+			</section>
+			<section class="mt-16">
+				<h2 class="font-heading text-3xl">Feature card</h2>
+				<ul class="mt-8 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+					<li><FeatureCard title="Extra halk működés" /></li>
+					<li><FeatureCard title="Kétirányú akadályérzékelés" /></li>
+					<li><FeatureCard title="868 MHz, ugrókódos rádió" /></li>
 				</ul>
 			</section>
 			<section class="mt-16">

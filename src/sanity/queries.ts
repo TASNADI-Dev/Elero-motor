@@ -74,6 +74,7 @@ export type ProductDetail = {
 	shortDescription: string;
 	image: SanityImage;
 	gallery: SanityImage[] | null;
+	features: string[] | null;
 	technicalDataUrl: string | null;
 };
 
@@ -88,6 +89,7 @@ export const getProductDetails = () =>
 			shortDescription,
 			image,
 			"gallery": gallery[defined(asset)],
+			features,
 			"technicalDataUrl": technicalDataFile.asset->url
 		}`,
 	);

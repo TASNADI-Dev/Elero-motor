@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = Omit<HTMLAttributes<"div">, "title"> & {
+	title: string;
+};
+
+const { title, class: className, ...rest } = Astro.props;
+---
+
+<div class:list={["flex h-full flex-col rounded-[20px] bg-surface-muted p-8 max-sm:p-6", className]} {...rest}>
+	<p class="font-heading text-[1.25rem]/6.5 font-medium text-text">{title}</p>
+</div>
