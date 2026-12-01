@@ -3,6 +3,10 @@ import Base from "../layouts/Base.astro";
 import Badge from "../components/Badge.astro";
 import Divider from "../components/Divider.astro";
 import { routes } from "../routes";
+import { imageUrl } from "../sanity/image";
+import { getPartners } from "../sanity/queries";
+
+const partners = await getPartners();
 
 // Non-breaking spaces keep each figure and its unit on one line.
 const facts = [
@@ -184,6 +188,40 @@ const reasons = [
 				</ul>
 			</div>
 		</section>
+
+		{
+			partners.length > 0 && (
+				<section class="bg-surface">
+					<div class="mx-auto flex w-full max-w-content flex-col gap-10 px-4 pb-28 sm:px-6 max-md:pb-16">
+						<div class="flex flex-col items-start gap-6">
+							<Badge>Kiemelt partnereink</Badge>
+							<h2 class="max-w-165 font-heading text-[3rem]/[1.2] font-normal tracking-[-0.02em] text-text max-md:text-[2rem]/[1.2]">
+								Nemzetközi partnereink.
+							</h2>
+							<Divider />
+							<p class="max-w-113.5 text-[0.9375rem]/[1.8125rem] text-text-body">
+								Neves európai árnyékológyártók építik be termékeikbe az elero motorokat és vezérléseket.
+							</p>
+						</div>
+
+						<ul class="grid grid-cols-4 gap-2 max-xl:grid-cols-2">
+							{partners.map((partner) => (
+								<li class="flex h-36 items-center justify-center rounded-[16px] border border-border-strong bg-surface p-4">
+									<img
+										src={imageUrl(partner.image, 360)}
+										width="180"
+										height="72"
+										alt={partner.image.alt || `${partner.name} logó`}
+										loading="lazy"
+										class="h-18 w-45 max-w-full object-contain opacity-85"
+									/>
+								</li>
+							))}
+						</ul>
+					</div>
+				</section>
+			)
+		}
 	</main>
 
 	<script>

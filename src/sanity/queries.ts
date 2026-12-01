@@ -43,6 +43,18 @@ export const getLatestVideos = (limit = 3) =>
 		{ limit },
 	);
 
+export type PartnerSummary = {
+	_id: string;
+	name: string;
+	image: { alt?: string; asset: { _ref: string; _type: "reference" } };
+};
+
+// Every featured partner with a logo, in the order they were added in the Studio.
+export const getPartners = () =>
+	sanityClient.fetch<PartnerSummary[]>(
+		`*[_type == "partner" && defined(image.asset)] | order(_createdAt asc){ _id, name, image }`,
+	);
+
 export type ReferenceDetail = {
 	title: string;
 	slug: string;
