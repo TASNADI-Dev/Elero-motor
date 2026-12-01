@@ -12,7 +12,7 @@ export const video = defineType({
 			name: 'title',
 			title: 'Videó címe',
 			type: 'string',
-			description: 'A videó megjelenő címe (pl. „Az új elero Son kézi távirányító generáció”).',
+			description: 'A videó megjelenő címe (pl. „Az új Elero Son kézi távirányító generáció”).',
 			validation: (rule) => rule.required().error('A videó címének kitöltése kötelező.'),
 		}),
 		defineField({
