@@ -9,6 +9,7 @@ export const routes = {
 	contact: { path: "/kapcsolat", title: "Kapcsolat" },
 	privacy: { path: "/adatvedelmi-tajekoztato", title: "Adatvédelmi tájékoztató" },
 	imprint: { path: "/impresszum", title: "Impresszum" },
+	notFound: { path: "/404", title: "Az oldal nem található" },
 } as const;
 
 // Product detail pages live under their category page (e.g. /motorok/roltop-m10-868), so the folder follows the "category" field in Sanity.

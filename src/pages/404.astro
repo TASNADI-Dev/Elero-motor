@@ -1,0 +1,165 @@
+---
+import Base from "../layouts/Base.astro";
+import Badge from "../components/Badge.astro";
+import Button from "../components/Button.astro";
+import Divider from "../components/Divider.astro";
+import NavLink from "../components/NavLink.astro";
+import { routes } from "../utils/routes";
+
+const exploreLinks = [routes.motors, routes.controls, routes.references, routes.contact];
+
+const remoteButton = [
+	"inline-flex size-14 cursor-pointer items-center justify-center rounded-full border border-border-strong bg-surface-muted text-text-muted max-sm:size-12",
+	"transition-[background-color,border-color,color,scale,box-shadow] duration-200 ease-out hover:border-primary hover:bg-surface hover:text-primary",
+	"active:scale-90 focus-visible:shadow-[0_0_0_2px_var(--color-surface),0_0_0_5px_var(--color-primary)] focus-visible:outline-none",
+	"motion-reduce:transition-none motion-reduce:active:scale-100",
+];
+---
+
+<Base title={routes.notFound.title} description="A keresett oldal nem található." noindex>
+	<main>
+		<!-- At least a full screen tall so the footer always starts below the fold. -->
+		<section
+			class="relative isolate flex min-h-svh items-center overflow-hidden bg-surface-dark bg-[radial-gradient(60rem_40rem_at_78%_45%,color-mix(in_srgb,var(--color-primary)_22%,transparent),transparent_70%)] text-text-inverse"
+		>
+			<div
+				class="mx-auto grid w-full max-w-content grid-cols-[1fr_auto] gap-x-16 gap-y-10 px-4 pt-32 pb-24 sm:px-6 max-lg:grid-cols-1 max-lg:gap-y-14 max-sm:pt-28 max-sm:pb-16"
+			>
+				<!-- On desktop the text and the actions sit above each other next to the shutter; stacked, the shutter comes between them. -->
+				<div class="flex flex-col items-start gap-6 self-end lg:col-start-1 lg:row-start-1">
+					<Badge class="animate-load-rise [animation-delay:100ms] motion-reduce:animate-none">404-es hiba</Badge>
+					<h1
+						class="font-heading text-[4.5rem]/[1.05] font-medium tracking-[-0.02em] max-lg:text-[3.5rem]/[1.1] max-sm:text-[2.5rem]/11"
+					>
+						<span class="block animate-load-rise [animation-delay:200ms] motion-reduce:animate-none">Itt lehúzták</span>
+						<span class="block animate-load-rise [animation-delay:320ms] motion-reduce:animate-none">a redőnyt</span>
+					</h1>
+					<Divider class="animate-load-rise [animation-delay:440ms] motion-reduce:animate-none" />
+					<p
+						class="max-w-120 animate-load-rise text-lg/7.5 text-text-inverse-muted [animation-delay:520ms] motion-reduce:animate-none max-sm:text-base/7"
+					>
+						A keresett oldal nem létezik, vagy új helyre költözött. Próbálja felhúzni a redőnyt a távirányítóval, hátha mögötte van.
+					</p>
+				</div>
+
+				<div
+					class="flex animate-load-rise flex-col items-start gap-8 self-start [animation-delay:640ms] motion-reduce:animate-none max-lg:order-last lg:col-start-1 lg:row-start-2"
+				>
+					<Button href={routes.home.path}>Vissza a főoldalra</Button>
+					<nav aria-label="Ajánlott oldalak" class="flex flex-col gap-3">
+						<p class="text-[0.8125rem]/5 font-bold tracking-[0.04em] text-text-inverse-subtle">Vagy nézzen körül itt:</p>
+						<ul class="flex flex-wrap gap-x-8 gap-y-3">
+							{
+								exploreLinks.map((link) => (
+									<li>
+										<NavLink href={link.path}>{link.title}</NavLink>
+									</li>
+								))
+							}
+						</ul>
+					</nav>
+				</div>
+
+				<div
+					data-shutter
+					style="--shutter-open: 0"
+					class="flex animate-load-rise items-end self-center lg:col-start-2 lg:row-span-2 lg:row-start-1 gap-8 [--load-rise-from:3rem] [animation-delay:300ms] motion-reduce:animate-none max-sm:gap-4"
+				>
+					<div class="flex w-96 flex-col gap-4 max-lg:w-80 max-sm:w-auto max-sm:min-w-0 max-sm:flex-1">
+						<!-- Window frame with the shutter box on top. -->
+						<div
+							class="rounded-[20px] bg-surface p-2.5 shadow-[0_2rem_4rem_-1.5rem_color-mix(in_srgb,var(--color-shadow)_80%,transparent)]"
+						>
+							<div class="h-9 rounded-t-[12px] border-b border-border-strong bg-surface-muted max-sm:h-7"></div>
+							<div
+								data-shutter-glass
+								class="@container relative aspect-[4/5] overflow-hidden rounded-b-[10px] bg-[linear-gradient(to_bottom,var(--color-primary)_0%,var(--color-primary-subtle)_85%)]"
+							>
+								<!-- The view behind the glass: sun, the missing page number and rooftops. -->
+								<div
+									class="absolute top-[6%] right-[12%] size-[16cqw] rounded-full bg-surface shadow-[0_0_3rem_1rem_color-mix(in_srgb,var(--color-surface)_45%,transparent)]"
+									aria-hidden="true"
+								>
+								</div>
+								<p
+									class="absolute inset-x-0 top-[38%] text-center font-heading text-[30cqw]/none font-bold tracking-[-0.04em] text-text-inverse"
+									aria-hidden="true"
+								>
+									404
+								</p>
+								<svg
+									class="absolute inset-x-0 bottom-0 h-[24%] w-full"
+									viewBox="0 0 200 48"
+									preserveAspectRatio="none"
+									aria-hidden="true"
+								>
+									<path
+										d="M0 48V30h14v-8h10v8h12V18l12-10 12 10v12h10V24h16v-6h4v6h12v24zM110 48V26l14-12 14 12v4h12V16h18v14h10V20h8v-4h4v32h10v32z"
+										fill="var(--color-surface-dark)"></path>
+								</svg>
+								<!-- Window transom, behind the shutter. -->
+								<div class="absolute inset-x-0 top-[28%] h-2 bg-surface" aria-hidden="true"></div>
+
+								<!-- The curtain: slats move up with the bottom rail, which always stays visible under the shutter box. -->
+								<div
+									class="absolute inset-0 translate-y-[calc(var(--shutter-open)*(0.75rem-100%))] bg-[repeating-linear-gradient(to_bottom,var(--color-surface)_0,var(--color-surface-muted)_0.5rem,var(--color-border-strong)_0.875rem,var(--color-border-inverse)_0.9375rem,var(--color-border-inverse)_1rem)] shadow-[0_0.5rem_1rem_-0.25rem_color-mix(in_srgb,var(--color-shadow)_35%,transparent)]"
+								>
+									<div class="absolute inset-x-0 bottom-0 h-3 bg-border-inverse">
+										<div
+											data-shutter-handle
+											aria-hidden="true"
+											class="absolute inset-x-0 -top-6 -bottom-6 flex cursor-grab touch-none items-center justify-center active:cursor-grabbing"
+										>
+											<span class="h-1 w-12 rounded-full bg-border-strong"></span>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<p
+							data-shutter-status
+							aria-live="polite"
+							class="min-h-5 text-center text-[0.875rem]/5 text-text-inverse-subtle"
+						>
+							Tipp: a redőny alsó léce húzható is
+						</p>
+					</div>
+
+					<!-- Handheld remote: up, stop and down, with an LED that lights while the motor runs. -->
+					<div
+						role="group"
+						aria-label="Redőny távirányító"
+						class="mb-9 flex w-22 shrink-0 flex-col items-center gap-3 rounded-[32px] bg-surface px-3 pt-4 pb-5 text-text shadow-[0_2rem_4rem_-1.5rem_color-mix(in_srgb,var(--color-shadow)_80%,transparent)] max-sm:w-18 max-sm:gap-2.5 max-sm:px-2.5"
+					>
+						<span
+							data-shutter-led
+							class="size-1.5 rounded-full bg-border-strong transition-[background-color,box-shadow] duration-150 data-on:bg-primary data-on:shadow-[0_0_0.5rem_0.125rem_var(--color-primary)]"
+						></span>
+						<span class="text-[0.625rem]/3 font-bold tracking-[0.12em] text-text-muted">CH 404</span>
+						<button type="button" data-shutter-command="up" aria-label="Redőny fel" class:list={[remoteButton, "mt-1"]}>
+							<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+								<path d="M5 12.5L10 7.5L15 12.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+								></path>
+							</svg>
+						</button>
+						<button type="button" data-shutter-command="stop" aria-label="Redőny megállítása" class:list={remoteButton}>
+							<span class="size-3 rounded-[3px] bg-current" aria-hidden="true"></span>
+						</button>
+						<button type="button" data-shutter-command="down" aria-label="Redőny le" class:list={remoteButton}>
+							<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+								<path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+								></path>
+							</svg>
+						</button>
+						<span class="mt-2 text-[0.75rem]/4 font-bold tracking-[0.02em] text-text">elero</span>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+</Base>
+
+<script>
+	// Loads the shutter controls for the 404 page.
+	import "../scripts/shutter-remote";
+</script>

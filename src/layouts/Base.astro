@@ -10,11 +10,13 @@ interface Props {
 	description?: string;
 	// Share image for Open Graph and Twitter cards: an absolute URL (1200x630 works best) and its Hungarian alt text.
 	image?: { src: string; alt: string };
+	// Keeps the page out of search engines (e.g. the 404 page) and drops its canonical link.
+	noindex?: boolean;
 }
 
 const SITE_TITLE = "elero";
 const DEFAULT_IMAGE = { src: asset("/global/og-default.jpg"), alt: "Modern nappali redőnyökkel és fali elero vezérlővel" };
-const { title, description, image = DEFAULT_IMAGE } = Astro.props;
+const { title, description, image = DEFAULT_IMAGE, noindex = false } = Astro.props;
 const fullTitle = `${title} | ${SITE_TITLE}`;
 // Same form as the sitemap URLs: the public origin plus the path with a trailing slash.
 const canonicalPath = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
@@ -32,7 +34,7 @@ const imageUrl = new URL(image.src, Astro.site);
 		<Fonts />
 		<meta name="generator" content={Astro.generator} />
 		<title>{fullTitle}</title>
-		<link rel="canonical" href={canonicalUrl} />
+		{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
 		{metaDescription && <meta name="description" content={metaDescription} />}
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content={SITE_TITLE} />
