@@ -2,7 +2,7 @@
 import type { APIRoute } from "astro";
 import { imageUrl } from "../sanity/image";
 import { getSearchProducts } from "../sanity/queries";
-import { productPath } from "../routes";
+import { productPath } from "../utils/routes";
 
 export const GET: APIRoute = async () => {
 	const products = await getSearchProducts();

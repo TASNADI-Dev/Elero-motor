@@ -47,7 +47,7 @@ The Studio is embedded in the site at `/studio`:
 ## Good to know
 
 - The site is **Hungarian only**: all visible content and Sanity Studio text is Hungarian, while code, file names and identifiers stay English.
-- Public URLs are Hungarian slugs and are built from `src/routes.ts`, never hardcoded.
+- Public URLs are Hungarian slugs and are built from `src/utils/routes.ts`, never hardcoded.
 - Only the theme colors and the Satoshi font from `src/styles/global.css` are used.
 - `/style-guide` lists the colors and UI components (not linked anywhere, not indexed). Update it when a component or color changes.
 - The full conventions live in [AGENTS.md](AGENTS.md).
