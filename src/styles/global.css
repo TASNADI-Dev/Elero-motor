@@ -1,21 +1,5 @@
 @import "tailwindcss";
 
-@font-face {
-	font-family: "Satoshi";
-	src: url("/global/fonts/Satoshi-Variable.woff2") format("woff2");
-	font-weight: 300 900;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: "Satoshi";
-	src: url("/global/fonts/Satoshi-VariableItalic.woff2") format("woff2");
-	font-weight: 300 900;
-	font-style: italic;
-	font-display: swap;
-}
-
 @theme static {
 	/* Default Tailwind colors are disabled: only theme colors may be used. */
 	--color-*: initial;

@@ -1,4 +1,5 @@
 ---
+import { asset } from "../utils/assets";
 import Base from "../layouts/Base.astro";
 import Badge from "../components/Badge.astro";
 import Button from "../components/Button.astro";
@@ -22,7 +23,7 @@ const products = await getProductsByCategory("motors");
 		<section class="relative isolate flex min-h-[min(80svh,47.5rem)] flex-col justify-end overflow-hidden bg-surface-dark text-text-inverse">
 			<div class="absolute inset-0 -z-10">
 				<img
-					src="/motors/hero-bg.webp"
+					src={asset("/motors/hero-bg.webp")}
 					width="1924"
 					height="603"
 					alt="Napellenző egy modern ház teraszán, zöld lombok előtt"
@@ -101,7 +102,7 @@ const products = await getProductsByCategory("motors");
 			text="Személyes tanácsadás, felméréstől a beüzemelésig."
 			buttonLabel="Kapcsolatfelvétel"
 			href={routes.contact.path}
-			image={{ src: "/global/cta-bg.webp", alt: "Az elero irodaháza borús ég alatt" }}
+			image={{ src: asset("/global/cta-bg.webp"), alt: "Az elero irodaháza borús ég alatt" }}
 		/>
 	</main>
 </Base>

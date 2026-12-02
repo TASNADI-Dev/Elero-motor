@@ -1,4 +1,5 @@
 ---
+import { asset } from "../utils/assets";
 // Internal style guide: lists every theme color and reusable component. Noindex, not linked anywhere.
 import "../styles/global.css";
 import Badge from "../components/Badge.astro";
@@ -7,6 +8,7 @@ import CtaBanner from "../components/CtaBanner.astro";
 import Divider from "../components/Divider.astro";
 import FeatureCard from "../components/FeatureCard.astro";
 import Footer from "../components/Footer.astro";
+import Fonts from "../components/Fonts.astro";
 import FooterLink from "../components/FooterLink.astro";
 import FormField from "../components/FormField.astro";
 import MadeInGermany from "../components/MadeInGermany.astro";
@@ -42,7 +44,8 @@ const buttonSizes = ["large", "small"] as const;
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="robots" content="noindex, nofollow" />
-		<link rel="icon" type="image/svg+xml" href="/global/favicon.svg" />
+		<link rel="icon" type="image/svg+xml" href={asset("/global/favicon.svg")} />
+		<Fonts />
 		<title>Style guide</title>
 	</head>
 	<body class="font-sans">
@@ -145,7 +148,7 @@ const buttonSizes = ["large", "small"] as const;
 						text="Személyes tanácsadás, felméréstől a beüzemelésig."
 						buttonLabel="Kapcsolatfelvétel"
 						href="#"
-						image={{ src: "/global/cta-bg.webp", alt: "Az elero irodaháza borús ég alatt" }}
+						image={{ src: asset("/global/cta-bg.webp"), alt: "Az elero irodaháza borús ég alatt" }}
 					/>
 				</div>
 			</section>
@@ -157,14 +160,14 @@ const buttonSizes = ["large", "small"] as const;
 							title="Hotel Kameha Grand"
 							description="Karl Heinz Sommer építész ötcsillagos szállodája nemcsak a formájával tűnik ki. Passzív napenergiát, intelligens hűtést és geotermiát használ."
 							href="#"
-							image={{ src: "/home/products-motors.webp", alt: "Redőnyös ablakok egy világos homlokzaton" }}
+							image={{ src: asset("/home/products-motors.webp"), alt: "Redőnyös ablakok egy világos homlokzaton" }}
 						/>
 					</li>
 					<li>
 						<ReferenceCard
 							title="Torre Aquarela"
 							href="#"
-							image={{ src: "/global/controls-wall-switch.webp", alt: "Fali vezérlő egy világos falon az üvegfal mellett" }}
+							image={{ src: asset("/global/controls-wall-switch.webp"), alt: "Fali vezérlő egy világos falon az üvegfal mellett" }}
 						/>
 					</li>
 				</ul>
@@ -178,7 +181,7 @@ const buttonSizes = ["large", "small"] as const;
 							productType="Redőnymotor"
 							description="Rádióvevős redőnymotor 20 kg-os palástig, kétirányú akadályérzékeléssel."
 							href="#"
-							image={{ src: "/home/hotspot-temposon.webp", alt: "Fehér TempoSon 868 kézi távirányító" }}
+							image={{ src: asset("/home/hotspot-temposon.webp"), alt: "Fehér TempoSon 868 kézi távirányító" }}
 							class="w-full"
 						/>
 					</li>
@@ -188,7 +191,7 @@ const buttonSizes = ["large", "small"] as const;
 							productType="Zsalúziamotor"
 							description="Zsalúziamotor akár 12 m²-es felülethez."
 							href="#"
-							image={{ src: "/home/hotspot-temposon.webp", alt: "Fehér TempoSon 868 kézi távirányító" }}
+							image={{ src: asset("/home/hotspot-temposon.webp"), alt: "Fehér TempoSon 868 kézi távirányító" }}
 							class="w-full"
 						/>
 					</li>
@@ -207,12 +210,12 @@ const buttonSizes = ["large", "small"] as const;
 				<div class="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2">
 					<ProductGallery
 						images={[
-							{ src: "/home/hotspot-temposon.webp", alt: "Fehér TempoSon 868 kézi távirányító" },
-							{ src: "/home/products-motors.webp", alt: "elero motorok" },
-							{ src: "/global/about-building.webp", alt: "Az elero irodaháza" },
+							{ src: asset("/home/hotspot-temposon.webp"), alt: "Fehér TempoSon 868 kézi távirányító" },
+							{ src: asset("/home/products-motors.webp"), alt: "elero motorok" },
+							{ src: asset("/global/about-building.webp"), alt: "Az elero irodaháza" },
 						]}
 					/>
-					<ProductGallery images={[{ src: "/home/hotspot-temposon.webp", alt: "Fehér TempoSon 868 kézi távirányító" }]} />
+					<ProductGallery images={[{ src: asset("/home/hotspot-temposon.webp"), alt: "Fehér TempoSon 868 kézi távirányító" }]} />
 				</div>
 			</section>
 			<section class="mt-16">
@@ -270,7 +273,7 @@ const buttonSizes = ["large", "small"] as const;
 				<h2 class="font-heading text-3xl">Main nav</h2>
 				<div class="relative mt-8 h-80 rounded-2xl">
 					<div class="absolute inset-0 overflow-hidden rounded-2xl bg-surface-dark">
-						<img src="/home/hero-bg.webp" alt="" class="size-full object-cover object-[75%_center]" />
+						<img src={asset("/home/hero-bg.webp")} alt="" class="size-full object-cover object-[75%_center]" />
 						<div
 							class="absolute inset-0 bg-[linear-gradient(65deg,color-mix(in_srgb,var(--color-surface-dark)_92%,transparent)_46.8%,color-mix(in_srgb,var(--color-surface-dark)_55%,transparent)_66.8%,transparent_83.4%)]"
 						>

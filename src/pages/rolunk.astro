@@ -1,4 +1,5 @@
 ---
+import { asset } from "../utils/assets";
 import Base from "../layouts/Base.astro";
 import Badge from "../components/Badge.astro";
 import CtaBanner from "../components/CtaBanner.astro";
@@ -19,22 +20,22 @@ const facts = [
 
 const reasons = [
 	{
-		icon: "/about/icon-check-verified.svg",
+		icon: asset("/about/icon-check-verified.svg"),
 		title: "Made in Germany",
 		text: "Az alkatrészek Stuttgartban készülnek, helyi mérnökök ellenőrzésével.",
 	},
 	{
-		icon: "/about/icon-volume.svg",
+		icon: asset("/about/icon-volume.svg"),
 		title: "Extra halk működés",
 		text: "Lassító funkció a végállásoknál, szinte hangtalan mozgás.",
 	},
 	{
-		icon: "/about/icon-dataflow.svg",
+		icon: asset("/about/icon-dataflow.svg"),
 		title: "Kétirányú kommunikáció",
 		text: "A BIDI technológia visszajelez minden parancs végrehajtásáról.",
 	},
 	{
-		icon: "/about/icon-sliders.svg",
+		icon: asset("/about/icon-sliders.svg"),
 		title: "Egyszerű programozás",
 		text: "A végállások és a köztes pozíciók később is könnyen módosíthatók.",
 	},
@@ -50,7 +51,7 @@ const reasons = [
 		<section class="relative isolate flex min-h-[min(80svh,47.5rem)] flex-col justify-end overflow-hidden bg-surface-dark text-text-inverse">
 			<div class="absolute inset-0 -z-10">
 				<img
-					src="/about/hero-bg.webp"
+					src={asset("/about/hero-bg.webp")}
 					width="990"
 					height="564"
 					alt="Az elero modern irodaépülete napsütésben"
@@ -109,7 +110,7 @@ const reasons = [
 						class="group/play absolute inset-0 cursor-pointer focus-visible:shadow-[inset_0_0_0_3px_var(--color-primary)] focus-visible:outline-none"
 					>
 						<img
-							src="/global/about-building.webp"
+							src={asset("/global/about-building.webp")}
 							width="1924"
 							height="603"
 							alt="Videó lejátszása: az elero bemutatkozó videója"
@@ -118,7 +119,7 @@ const reasons = [
 						/>
 						<span class="absolute inset-0 bg-surface-dark/45" aria-hidden="true"></span>
 						<img
-							src="/global/icon-play.svg"
+							src={asset("/global/icon-play.svg")}
 							width="48"
 							height="48"
 							alt=""
@@ -151,7 +152,7 @@ const reasons = [
 
 					<div class="relative overflow-hidden rounded-[4px] max-lg:aspect-video">
 						<img
-							src="/global/about-entrance.webp"
+							src={asset("/global/about-entrance.webp")}
 							width="1924"
 							height="603"
 							alt="Az elero székhelyének bejárata faburkolattal és üvegfallal"
@@ -277,7 +278,7 @@ const reasons = [
 			text="Személyes tanácsadás, felméréstől a beüzemelésig."
 			buttonLabel="Kapcsolatfelvétel"
 			href={routes.contact.path}
-			image={{ src: "/global/cta-bg.webp", alt: "Az elero irodaháza borús ég alatt" }}
+			image={{ src: asset("/global/cta-bg.webp"), alt: "Az elero irodaháza borús ég alatt" }}
 		/>
 	</main>
 

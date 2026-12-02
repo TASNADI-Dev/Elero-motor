@@ -1,4 +1,5 @@
 ---
+import { asset } from "../../utils/assets";
 import "swiper/css";
 import Base from "../../layouts/Base.astro";
 import Badge from "../../components/Badge.astro";
@@ -30,9 +31,9 @@ const blockText = (block: RichTextBlock) => (block.children ?? []).map((span) =>
 const paragraphs = (reference.description ?? []).filter((block) => block._type === "block" && blockText(block));
 
 const details = [
-	{ label: "Helyszín", value: reference.location, icon: "/references/icon-location.svg" },
-	{ label: "Épület", value: reference.building, icon: "/references/icon-building.svg" },
-	{ label: "Árnyékolás", value: reference.shading, icon: "/references/icon-shading.svg" },
+	{ label: "Helyszín", value: reference.location, icon: asset("/references/icon-location.svg") },
+	{ label: "Épület", value: reference.building, icon: asset("/references/icon-building.svg") },
+	{ label: "Árnyékolás", value: reference.shading, icon: asset("/references/icon-shading.svg") },
 ].filter((detail) => detail.value?.trim());
 
 // The Studio hotspot decides which part of the photo stays visible when the hero crops it.
@@ -206,7 +207,7 @@ const hasMultipleImages = galleryImages.length > 1;
 			text="Személyes tanácsadás, felméréstől a beüzemelésig."
 			buttonLabel="Kapcsolatfelvétel"
 			href={routes.contact.path}
-			image={{ src: "/global/cta-bg.webp", alt: "Az elero irodaháza borús ég alatt" }}
+			image={{ src: asset("/global/cta-bg.webp"), alt: "Az elero irodaháza borús ég alatt" }}
 		/>
 	</main>
 </Base>

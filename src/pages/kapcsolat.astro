@@ -1,4 +1,5 @@
 ---
+import { asset } from "../utils/assets";
 import Base from "../layouts/Base.astro";
 import Badge from "../components/Badge.astro";
 import Button from "../components/Button.astro";
@@ -7,10 +8,10 @@ import FormField from "../components/FormField.astro";
 import { routes } from "../utils/routes";
 
 const contactDetails = [
-	{ label: "Telefon", value: "[+36 00 000 0000]", href: "tel:+36000000000", icon: "/contact/icon-phone.svg" },
-	{ label: "E-mail", value: "[info@cegnev.hu]", href: "mailto:info@cegnev.hu", icon: "/contact/icon-mail.svg" },
-	{ label: "Cím", value: "[0000 Város, Utca 00.]", icon: "/contact/icon-location.svg" },
-	{ label: "Nyitvatartás", value: "Hétfő–péntek, 8:00–16:00", icon: "/contact/icon-clock.svg" },
+	{ label: "Telefon", value: "[+36 00 000 0000]", href: "tel:+36000000000", icon: asset("/contact/icon-phone.svg") },
+	{ label: "E-mail", value: "[info@cegnev.hu]", href: "mailto:info@cegnev.hu", icon: asset("/contact/icon-mail.svg") },
+	{ label: "Cím", value: "[0000 Város, Utca 00.]", icon: asset("/contact/icon-location.svg") },
+	{ label: "Nyitvatartás", value: "Hétfő–péntek, 8:00–16:00", icon: asset("/contact/icon-clock.svg") },
 ];
 
 const companyDetails = [
@@ -40,7 +41,7 @@ const topicOptions = [
 		<section class="relative isolate flex min-h-[min(80svh,47.5rem)] flex-col justify-end overflow-hidden bg-surface-dark text-text-inverse">
 			<div class="absolute inset-0 -z-10">
 				<img
-					src="/global/about-entrance.webp"
+					src={asset("/global/about-entrance.webp")}
 					width="1924"
 					height="603"
 					alt="Az elero székhelyének bejárata faburkolattal és üvegfallal"
@@ -224,7 +225,7 @@ const topicOptions = [
 						class="flex flex-col items-start gap-6 rounded-[28px] bg-surface-muted p-12 outline-none max-sm:p-6"
 					>
 						<span class="flex size-16 items-center justify-center rounded-full bg-primary-subtle">
-							<img src="/contact/icon-success.svg" width="28" height="28" alt="" />
+							<img src={asset("/contact/icon-success.svg")} width="28" height="28" alt="" />
 						</span>
 						<div class="flex flex-col gap-3">
 							<h2 class="font-heading text-[2rem]/10 font-medium tracking-[-0.01em] text-text max-sm:text-[1.5rem]/8">Köszönjük az üzenetét!</h2>

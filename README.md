@@ -11,7 +11,7 @@ The Hungarian website of elero: motors, controls, references and videos in one p
 - React – only for the embedded Sanity Studio
 - [Static Forms](https://www.staticforms.dev) – sends the contact form submissions by e-mail
 - [YouTube](https://www.youtube.com) – video embeds (privacy-enhanced `youtube-nocookie.com`) and thumbnails
-- [Cloudflare](https://www.cloudflare.com) – hosting
+- [Cloudflare](https://www.cloudflare.com) – hosting, plus R2 object storage for images, icons and fonts
 
 ## Getting started
 
@@ -37,6 +37,7 @@ npm run dev            # http://localhost:4321
 | `PUBLIC_SANITY_PROJECT_ID` | Sanity project ID                                 |
 | `PUBLIC_SANITY_DATASET`   | Sanity dataset (default: `production`)             |
 | `PUBLIC_SITE_URL`         | Public origin, used for the sitemap and canonicals |
+| `PUBLIC_ASSETS_URL`       | Base URL of the R2 bucket holding the static assets (optional, defaults to the dev URL in `src/utils/assets.ts`) |
 
 ## Deployment (Cloudflare)
 
@@ -66,6 +67,7 @@ The Studio is embedded in the site at `/studio`:
 
 - The site is **Hungarian only**: all visible content and Sanity Studio text is Hungarian, while code, file names and identifiers stay English.
 - Public URLs are Hungarian slugs and are built from `src/utils/routes.ts`, never hardcoded.
+- Static assets (images, icons, fonts) live in the Cloudflare R2 bucket, not in the repo. Reference them with `asset("/global/logo-elero.svg")` from `src/utils/assets.ts`, never with a local path. The bucket needs a CORS rule allowing the site origin for the fonts.
 - Only the theme colors and the Satoshi font from `src/styles/global.css` are used.
 - `/style-guide` lists the colors and UI components (not linked anywhere, not indexed). Update it when a component or color changes.
 - The full conventions live in [AGENTS.md](AGENTS.md).
