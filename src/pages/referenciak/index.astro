@@ -10,7 +10,10 @@ import { getAllReferences } from "../../sanity/queries";
 const references = await getAllReferences();
 ---
 
-<Base title={routes.references.title}>
+<Base
+	title={routes.references.title}
+	description="Szállodák, iskolák, kórházak és lakóépületek, ahol az elero motorjai nap mint nap halkan mozgatják az árnyékolókat. Nézze meg referenciáinkat."
+>
 	<main>
 		<!-- At least 80svh tall, but never taller than 47.5rem (760px) unless the content itself needs more room. -->
 		<section class="relative isolate flex min-h-[min(80svh,47.5rem)] flex-col justify-end overflow-hidden bg-surface-dark text-text-inverse">

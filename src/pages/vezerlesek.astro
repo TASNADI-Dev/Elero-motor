@@ -13,7 +13,10 @@ import { getProductsByCategory } from "../sanity/queries";
 const products = await getProductsByCategory("controls");
 ---
 
-<Base title={routes.controls.title}>
+<Base
+	title={routes.controls.title}
+	description="Fali kapcsolók, távirányítók és érzékelők, amelyekkel egy érintésre mozgatható az árnyékoló. Fedezze fel az elero vezérléseit, és kérjen ajánlatot."
+>
 	<main>
 		<!-- At least 80svh tall, but never taller than 47.5rem (760px) unless the content itself needs more room. -->
 		<section class="relative isolate flex min-h-[min(80svh,47.5rem)] flex-col justify-end overflow-hidden bg-surface-dark text-text-inverse">

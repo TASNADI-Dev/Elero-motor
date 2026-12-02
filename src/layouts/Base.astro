@@ -6,14 +6,19 @@ import Footer from "../components/Footer.astro";
 interface Props {
 	title: string;
 	description?: string;
+	// Share image for Open Graph and Twitter cards: an absolute URL (1200x630 works best) and its Hungarian alt text.
+	image?: { src: string; alt: string };
 }
 
 const SITE_TITLE = "elero";
-const { title, description } = Astro.props;
+const DEFAULT_IMAGE = { src: "/global/og-default.jpg", alt: "Modern nappali redőnyökkel és fali elero vezérlővel" };
+const { title, description, image = DEFAULT_IMAGE } = Astro.props;
 const fullTitle = `${title} | ${SITE_TITLE}`;
 // Same form as the sitemap URLs: the public origin plus the path with a trailing slash.
 const canonicalPath = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonicalUrl = new URL(canonicalPath, Astro.site);
+const metaDescription = description?.replace(/\s+/g, " ").trim();
+const imageUrl = new URL(image.src, Astro.site);
 ---
 
 <!doctype html>
@@ -25,7 +30,20 @@ const canonicalUrl = new URL(canonicalPath, Astro.site);
 		<meta name="generator" content={Astro.generator} />
 		<title>{fullTitle}</title>
 		<link rel="canonical" href={canonicalUrl} />
-		{description && <meta name="description" content={description} />}
+		{metaDescription && <meta name="description" content={metaDescription} />}
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={SITE_TITLE} />
+		<meta property="og:locale" content="hu_HU" />
+		<meta property="og:title" content={fullTitle} />
+		{metaDescription && <meta property="og:description" content={metaDescription} />}
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:image" content={imageUrl} />
+		<meta property="og:image:alt" content={image.alt} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={fullTitle} />
+		{metaDescription && <meta name="twitter:description" content={metaDescription} />}
+		<meta name="twitter:image" content={imageUrl} />
+		<meta name="twitter:image:alt" content={image.alt} />
 	</head>
 	<body class="font-sans">
 		<header class="fixed inset-x-0 top-0 z-30">

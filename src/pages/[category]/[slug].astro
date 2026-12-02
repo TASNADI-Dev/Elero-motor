@@ -6,7 +6,7 @@ import CtaBanner from "../../components/CtaBanner.astro";
 import FeatureCard from "../../components/FeatureCard.astro";
 import ProductGallery from "../../components/ProductGallery.astro";
 import RichTextSpans from "../../components/RichTextSpans.astro";
-import { imageUrl } from "../../sanity/image";
+import { imageUrl, shareImageUrl } from "../../sanity/image";
 import { productCategoryRoutes, productPath, routes } from "../../routes";
 import ProductCard from "../../components/ProductCard.astro";
 import Divider from "../../components/Divider.astro";
@@ -69,7 +69,11 @@ for (const block of description ?? []) {
 const rows = (specs ?? []).filter((spec) => spec.label?.trim() && spec.value?.trim());
 ---
 
-<Base title={product.title}>
+<Base
+	title={product.title}
+	description={product.shortDescription}
+	image={{ src: shareImageUrl(product.image, "contain"), alt: product.image.alt || product.title }}
+>
 	<main>
 		<section class="relative isolate overflow-hidden bg-surface-dark text-text-inverse">
 			<div

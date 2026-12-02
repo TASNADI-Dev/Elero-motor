@@ -6,7 +6,7 @@ import CtaBanner from "../../components/CtaBanner.astro";
 import GalleryArrows from "../../components/GalleryArrows.astro";
 import RichTextSpans from "../../components/RichTextSpans.astro";
 import Divider from "../../components/Divider.astro";
-import { imageUrl } from "../../sanity/image";
+import { imageUrl, shareImageUrl } from "../../sanity/image";
 import { routes } from "../../routes";
 import { getReferenceDetails } from "../../sanity/queries";
 import type { RichTextBlock } from "../../sanity/queries";
@@ -20,6 +20,11 @@ const { reference } = Astro.props;
 const { coverImage } = reference;
 
 const subtitle = [reference.location, reference.building].filter(Boolean).join(" · ");
+
+// The "SEO leírás" field from the Studio; falls back to a sentence built from the other fields when it is empty.
+const metaDescription =
+	reference.seoDescription?.trim() ||
+	[reference.title, subtitle, reference.shading].filter((part) => part?.trim()).join(" – ") + ". Referencia az elero oldalán.";
 
 const blockText = (block: RichTextBlock) => (block.children ?? []).map((span) => span.text).join("").trim();
 const paragraphs = (reference.description ?? []).filter((block) => block._type === "block" && blockText(block));
@@ -45,7 +50,11 @@ const galleryImages = (reference.gallery ?? []).map((image) => ({
 const hasMultipleImages = galleryImages.length > 1;
 ---
 
-<Base title={reference.title}>
+<Base
+	title={reference.title}
+	description={metaDescription}
+	image={{ src: shareImageUrl(coverImage), alt: coverImage.alt || reference.title }}
+>
 	<main>
 		<!-- At least 80svh tall, but never taller than 47.5rem (760px) unless the content itself needs more room. -->
 		<section class="relative isolate flex min-h-[min(80svh,47.5rem)] flex-col justify-end overflow-hidden bg-surface-dark text-text-inverse">

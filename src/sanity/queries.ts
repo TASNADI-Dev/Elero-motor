@@ -74,6 +74,7 @@ export type ReferenceDetail = {
 	building: string;
 	shading: string;
 	projectHeading: string | null;
+	seoDescription: string | null;
 	description: RichTextBlock[] | null;
 	coverImage: {
 		alt?: string;
@@ -97,6 +98,7 @@ export const getReferenceDetails = () =>
 			building,
 			shading,
 			projectHeading,
+			seoDescription,
 			description,
 			coverImage,
 			"gallery": gallery[_type == "galleryImage" && defined(asset)]

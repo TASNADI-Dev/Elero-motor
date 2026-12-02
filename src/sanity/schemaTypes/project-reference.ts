@@ -72,6 +72,14 @@ export const projectReference = defineType({
 			validation: (rule) => rule.required().error('Az árnyékolás kitöltése kötelező.'),
 		}),
 		defineField({
+			name: 'seoDescription',
+			title: 'SEO leírás',
+			type: 'text',
+			rows: 3,
+			description: 'A keresők találati listájában és a közösségi megosztásokban megjelenő rövid leírás (kb. 150 karakter). Ha üres, a rendszer a projekt adataiból készít egyet.',
+			validation: (rule) => rule.max(160).warning('Az ajánlott hossz legfeljebb 160 karakter, a keresők a hosszabb szöveget levágják.'),
+		}),
+		defineField({
 			name: 'description',
 			title: 'A projekt leírása',
 			type: 'array',

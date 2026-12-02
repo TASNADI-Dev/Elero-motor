@@ -31,7 +31,10 @@ const topicOptions = [
 ];
 ---
 
-<Base title={routes.contact.title}>
+<Base
+	title={routes.contact.title}
+	description="Írja meg, miben segíthetünk. Szakértőnk személyesen keresi, és segít kiválasztani a projektjéhez illő elero motort és vezérlést."
+>
 	<main>
 		<!-- At least 80svh tall, but never taller than 47.5rem (760px) unless the content itself needs more room. -->
 		<section class="relative isolate flex min-h-[min(80svh,47.5rem)] flex-col justify-end overflow-hidden bg-surface-dark text-text-inverse">
@@ -191,7 +194,7 @@ const topicOptions = [
 								</svg>
 							</span>
 							<label for="privacy" class="cursor-pointer text-[0.9375rem]/6 text-text-body">
-								Elolvastam és elfogadom az <a href={routes.privacy.path} class="text-primary-hover underline">Adatkezelési tájékoztatót</a>.
+								Elolvastam és elfogadom az <a href={routes.privacy.path} class="text-primary-hover underline">Adatvédelmi tájékoztatót</a>.
 							</label>
 						</div>
 
