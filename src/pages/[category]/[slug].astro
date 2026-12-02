@@ -80,9 +80,9 @@ const rows = (specs ?? []).filter((spec) => spec.label?.trim() && spec.value?.tr
 				class="mx-auto grid w-full max-w-content grid-cols-2 items-center gap-12 px-4 pt-36 pb-24 sm:px-6 max-lg:grid-cols-1 max-lg:gap-10 max-lg:pt-28 max-lg:pb-16"
 			>
 				<div class="flex max-w-155 flex-col items-start gap-6">
-					<Badge class="animate-load-rise motion-reduce:animate-none">{product.productType}</Badge>
+					<Badge class="animate-load-rise motion-reduce:animate-none max-lg:[animation-delay:150ms]">{product.productType}</Badge>
 					<h1
-						class="animate-load-rise font-heading text-[5.5rem]/23 font-medium tracking-[-0.02em] break-words [animation-delay:150ms] motion-reduce:animate-none max-lg:text-[4rem]/17 max-sm:text-[2.5rem]/11"
+						class="animate-load-rise font-heading text-[5.5rem]/23 font-medium tracking-[-0.02em] break-words [animation-delay:150ms] motion-reduce:animate-none max-lg:text-[4rem]/17 max-lg:[animation-delay:300ms] max-sm:text-[2.5rem]/11"
 					>
 						{product.title}
 					</h1>
@@ -103,7 +103,7 @@ const rows = (specs ?? []).filter((spec) => spec.label?.trim() && spec.value?.tr
 
 				<ProductGallery
 					images={images}
-					class="max-w-150 animate-load-rise justify-self-end [animation-delay:280ms] motion-reduce:animate-none max-lg:order-first max-lg:justify-self-start"
+					class="max-w-150 animate-load-rise justify-self-end [animation-delay:280ms] motion-reduce:animate-none max-lg:order-first max-lg:[animation-delay:0ms] max-lg:justify-self-start"
 				/>
 			</div>
 		</section>

@@ -71,6 +71,7 @@
 
 	--color-danger: var(--color-red-500);
 	--color-border-inverse: var(--color-gray-500);
+	--color-border-inverse-subtle: var(--color-gray-800);
 
 	--color-shadow: var(--color-black);
 

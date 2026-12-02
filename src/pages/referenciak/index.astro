@@ -62,7 +62,7 @@ const references = await getAllReferences();
 				</div>
 
 				<ul
-					class="grid grid-cols-2 gap-x-2 gap-y-14 max-lg:grid-cols-1 max-lg:gap-y-10 [&:has(>li:hover)>li:not(:hover)]:opacity-40 [&:has(>li_a:focus-visible)>li:not(:has(a:focus-visible))]:opacity-40"
+					class="grid grid-cols-2 gap-x-2 gap-y-14 max-lg:grid-cols-1 max-lg:gap-y-10 [@media(hover:hover)]:[&:has(>li:hover)>li:not(:hover)]:opacity-40 [&:has(>li_a:focus-visible)>li:not(:has(a:focus-visible))]:opacity-40"
 				>
 					{
 						references.map((reference) => (

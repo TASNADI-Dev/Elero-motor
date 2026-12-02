@@ -16,7 +16,7 @@ const mobileLinks = [...startLinks, ...endLinks];
 	<div
 		class="mx-auto flex w-full max-w-content items-center justify-between px-4 py-4.5 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]"
 	>
-		<ul class="flex items-center gap-10 max-lg:hidden">
+		<ul class="flex items-center gap-8 max-lg:hidden">
 			{
 				startLinks.map((link) => (
 					<li>
@@ -31,8 +31,8 @@ const mobileLinks = [...startLinks, ...endLinks];
 		>
 			<img src="/global/logo-elero.svg" width="108" height="16" alt="elero – főoldal" />
 		</a>
-		<div class="flex items-center justify-end gap-4">
-			<ul class="flex items-center gap-10 max-lg:hidden">
+		<div class="flex items-center justify-end gap-8">
+			<ul class="flex items-center gap-8 max-lg:hidden">
 				{
 					endLinks.map((link) => (
 						<li>
@@ -68,7 +68,7 @@ const mobileLinks = [...startLinks, ...endLinks];
 		id="mobile-menu"
 		hidden
 		data-menu-panel
-		class="absolute inset-x-4 top-full z-40 rounded-2xl bg-surface-dark p-6 transition-[opacity,translate] duration-300 starting:-translate-y-2 starting:opacity-0 motion-reduce:transition-none sm:inset-x-6 lg:hidden"
+		class="absolute inset-x-4 top-full z-40 rounded-2xl border border-border-inverse-subtle bg-surface-dark p-6 transition-[opacity,translate] duration-300 starting:-translate-y-2 starting:opacity-0 motion-reduce:transition-none sm:inset-x-6 lg:hidden"
 	>
 		<ul class="flex flex-col items-start gap-4">
 			{
@@ -84,7 +84,7 @@ const mobileLinks = [...startLinks, ...endLinks];
 </nav>
 
 <script>
-	// Toggles the mobile menu panel, keeps aria-expanded in sync and closes it on Escape.
+	// Toggles the mobile menu panel, keeps aria-expanded in sync and closes it on Escape or a click outside it.
 	const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
 	const panel = document.querySelector<HTMLElement>("[data-menu-panel]");
 
@@ -94,6 +94,10 @@ const mobileLinks = [...startLinks, ...endLinks];
 	}
 
 	toggle?.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+	document.addEventListener("click", (event) => {
+		const target = event.target as Node;
+		if (panel && !panel.hidden && !panel.contains(target) && !toggle?.contains(target)) setOpen(false);
+	});
 	document.addEventListener("keydown", (event) => {
 		if (event.key === "Escape") setOpen(false);
 	});
