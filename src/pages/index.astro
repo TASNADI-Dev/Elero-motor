@@ -24,14 +24,12 @@ const productCards = [
 	{
 		title: "Motorok",
 		href: routes.motors.path,
-		description: "Redőnyhöz, napellenzőhöz, zsalúziához.",
 		image: asset("/home/products-motors.webp"),
 		alt: "Redőnyös ablakok egy világos homlokzaton",
 	},
 	{
 		title: "Vezérlések és távirányítók",
 		href: routes.controls.path,
-		description: "Fali kapcsolók, távirányítók, okosotthon.",
 		image: asset("/global/controls-wall-switch.webp"),
 		alt: "Fali vezérlő egy világos falon az üvegfal mellett",
 	},
@@ -149,17 +147,14 @@ const wideCount = stripItems.length + 2;
 								</div>
 
 								<div class="flex flex-col items-start gap-4 xl:flex-row xl:items-center xl:justify-between">
-									<div class="flex flex-col gap-1.5">
-										<h3 class="font-heading text-[1.625rem]/8 font-bold tracking-[-0.01em]">
-											<a
-												href={card.href}
-												class="no-underline after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:outline-none"
-											>
-												{card.title}
-											</a>
-										</h3>
-										<p class="text-[0.9375rem]/6 text-text-inverse-muted">{card.description}</p>
-									</div>
+									<h3 class="font-heading text-[1.625rem]/8 font-bold tracking-[-0.01em]">
+										<a
+											href={card.href}
+											class="no-underline after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:outline-none"
+										>
+											{card.title}
+										</a>
+									</h3>
 									<Button href={card.href} tabindex={-1} aria-hidden="true" class="z-20 shrink-0">
 										Megnézem
 									</Button>
