@@ -37,18 +37,10 @@ const productCards = [
 	},
 ];
 
-const stripItems = [
-	"Redőnymotorok",
-	"Napellenző-motorok",
-	"Zsalúziamotorok",
-	"Fali vezérlők",
-	"Távirányítók",
-	"Okosotthon",
-	"Redőnymotorok",
-	"Napellenző-motorok",
-];
-// The last two items repeat the first two; they only fill the strip on wide screens. Below xl the strip is a looping carousel without them.
-const repeatedFrom = stripItems.length - 2;
+const stripItems = ["Redőnymotorok", "Napellenző-motorok", "Zsalúziamotorok", "Távirányítók"];
+// On xl the strip shows the items plus the first two again to fill the row. Below xl each half of the looping marquee repeats the items three times so it stays wider than the viewport.
+const marqueeItems = [...stripItems, ...stripItems, ...stripItems];
+const wideCount = stripItems.length + 2;
 ---
 
 <Base
@@ -102,14 +94,22 @@ const repeatedFrom = stripItems.length - 2;
 						class="flex w-full justify-between gap-x-8 gap-y-2 max-xl:w-auto max-xl:shrink-0 max-xl:justify-start max-xl:pr-8 motion-reduce:max-xl:shrink motion-reduce:max-xl:flex-wrap motion-reduce:max-xl:justify-center motion-reduce:max-xl:pr-0"
 					>
 						{
-							stripItems.map((item, index) => (
-								<li class:list={["whitespace-nowrap", index >= repeatedFrom && "max-xl:hidden"]}>{item}</li>
+							marqueeItems.map((item, index) => (
+								<li
+									class:list={[
+										"whitespace-nowrap",
+										index >= stripItems.length && "motion-reduce:max-xl:hidden",
+										index >= wideCount && "xl:hidden",
+									]}
+								>
+									{item}
+								</li>
 							))
 						}
 					</ul>
 					<ul aria-hidden="true" class="hidden shrink-0 gap-x-8 pr-8 max-xl:flex motion-reduce:max-xl:hidden">
 						{
-							stripItems.slice(0, repeatedFrom).map((item) => (
+							marqueeItems.map((item) => (
 								<li class="whitespace-nowrap">{item}</li>
 							))
 						}
