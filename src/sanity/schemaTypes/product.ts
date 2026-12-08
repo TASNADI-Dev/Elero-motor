@@ -1,6 +1,7 @@
 // Sanity document type for a product (motor or control) shown on the product list and its detail page.
 import { defineArrayMember, defineField, defineType } from 'sanity';
 import { PackageIcon } from '@sanity/icons/Package';
+import { orderRankField } from '@sanity/orderable-document-list';
 import { altTextField } from './fields/alt-text';
 import { richTextBlock } from './fields/rich-text-block';
 
@@ -19,6 +20,7 @@ export const product = defineType({
 	type: 'document',
 	icon: PackageIcon,
 	fields: [
+		orderRankField({ type: 'product' }),
 		defineField({
 			name: 'title',
 			title: 'Terméknév',

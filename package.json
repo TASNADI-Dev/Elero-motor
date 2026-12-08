@@ -19,6 +19,7 @@
     "@sanity/client": "^8.17.0",
     "@sanity/icons": "^5.4.0",
     "@sanity/image-url": "^2.2.0",
+    "@sanity/orderable-document-list": "^3.0.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
     "react": "^19.3.1",

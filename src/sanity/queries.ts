@@ -114,10 +114,10 @@ export type ProductSummary = {
 	image: { alt?: string; asset: { _ref: string; _type: "reference" } };
 };
 
-// Every product of one category ("Kategória" field); the order does not matter yet.
+// Every product of one category ("Kategória" field); sorted by the manual drag-and-drop order from Studio.
 export const getProductsByCategory = (category: "motors" | "controls") =>
 	sanityClient.fetch<ProductSummary[]>(
-		`*[_type == "product" && category == $category && defined(slug.current) && defined(image.asset)]{
+		`*[_type == "product" && category == $category && defined(slug.current) && defined(image.asset)] | order(orderRank, _createdAt){
 			_id,
 			title,
 			"slug": slug.current,
