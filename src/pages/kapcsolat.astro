@@ -25,11 +25,6 @@ const companyDetails = [
 // Public by design: it can only send submissions to this one form.
 const formEndpoint = "https://api.staticforms.dev/submit";
 const formApiKey = "sf_0ee75028e2140ed4117a2d46";
-
-const topicOptions = [
-	{ value: "Ajánlatkérés", label: "Ajánlatkérés" },
-	{ value: "Egyéb", label: "Egyéb" },
-];
 ---
 
 <Base
@@ -161,15 +156,7 @@ const topicOptions = [
 							autocomplete="tel"
 							help="Ha telefonon egyszerűbb, visszahívjuk."
 						/>
-						<FormField type="select" id="topic" name="Téma" label="Miben segíthetünk?" options={topicOptions} required />
-						<FormField
-							type="textarea"
-							id="message"
-							name="Üzenet"
-							label="Üzenet"
-							placeholder="Hány ablakról, milyen árnyékolóról van szó?"
-							required
-						/>
+						<FormField type="textarea" id="message" name="Miben segíthetünk?" label="Miben segíthetünk?" required />
 
 						<div class="flex items-start gap-3">
 							<span class="relative inline-flex size-6 shrink-0">
