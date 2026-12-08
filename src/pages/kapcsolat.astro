@@ -8,18 +8,25 @@ import FormField from "../components/FormField.astro";
 import { routes } from "../utils/routes";
 
 const contactDetails = [
-	{ label: "Telefon", value: "[+36 00 000 0000]", href: "tel:+36000000000", icon: asset("/contact/icon-phone.svg") },
-	{ label: "E-mail", value: "[info@cegnev.hu]", href: "mailto:info@cegnev.hu", icon: asset("/contact/icon-mail.svg") },
-	{ label: "Cím", value: "[0000 Város, Utca 00.]", icon: asset("/contact/icon-location.svg") },
+	{ label: "Telefon", value: "+36 30 517 1881", href: "tel:+36305171881", icon: asset("/contact/icon-phone.svg") },
+	{ label: "E-mail", value: "info@elero-motor.hu", href: "mailto:info@elero-motor.hu", icon: asset("/contact/icon-mail.svg") },
+	{
+		label: "Cím",
+		value: "1044 Budapest, Megyeri út 186.",
+		href: "https://www.google.com/maps/search/1044+Budapest+Megyeri+%C3%BAt+186",
+		icon: asset("/contact/icon-location.svg"),
+	},
 	{ label: "Nyitvatartás", value: "Hétfő–péntek, 8:00–16:00", icon: asset("/contact/icon-clock.svg") },
 ];
 
 const companyDetails = [
-	{ label: "Cégnév", value: "[Cégnév Kft.]" },
-	{ label: "Székhely", value: "[0000 Város, Utca 00.]" },
-	{ label: "Adószám", value: "[00000000-0-00]" },
-	{ label: "Cégjegyzékszám", value: "[00-00-000000]" },
-	{ label: "Bankszámlaszám", value: "[00000000-00000000-00000000]" },
+	{ label: "Cégnév", value: "Smart-Home.hu Zrt." },
+	{ label: "Székhely", value: "1044 Budapest, Megyeri út 186." },
+	{ label: "Adószám", value: "26192718-2-41" },
+	{ label: "Cégjegyzékszám", value: "01-10-049606" },
+	{ label: "Forintszámla", value: "11600006-00000000-80574323" },
+	{ label: "Eurószámla (IBAN)", value: "HU42 11600006-00000000-80753225" },
+	{ label: "SWIFT", value: "GIBAHUHB (Erste Bank)" },
 ];
 
 // Public by design: it can only send submissions to this one form.
