@@ -2,6 +2,22 @@
 import type { ListItem, StructureResolver } from 'sanity/structure';
 import { orderableDocumentListDeskItem } from '@sanity/orderable-document-list';
 import { DocumentTextIcon } from '@sanity/icons/DocumentText';
+import { AddIcon } from '@sanity/icons/Add';
+
+// Product templates that prefill the hidden "category" field, so editors never choose it by hand.
+export const productTemplates = [
+	{ id: 'product-motors', title: 'Motor', schemaType: 'product', value: { category: 'motors' } },
+	{ id: 'product-controls', title: 'Vezérlés', schemaType: 'product', value: { category: 'controls' } },
+];
+
+// "Create" menu item of a product list: opens a new product from the list's own template.
+const createFromTemplate = (S: Parameters<StructureResolver>[0], title: string, templateId: string) =>
+	S.menuItem()
+		.title(title)
+		.icon(AddIcon)
+		.showAsAction(true)
+		.intent({ type: 'create', params: { type: 'product', template: templateId } })
+		.serialize();
 
 // Single-document types: opened directly instead of listed, and hidden from the default type list.
 export const legalDocumentTypes = ['privacyPolicy'];
@@ -23,6 +39,8 @@ export const structure: StructureResolver = (S, context) =>
 				title: 'Motorok',
 				filter: 'category == $category',
 				params: { category: 'motors' },
+				createIntent: false,
+				menuItems: [createFromTemplate(S, 'Új motor', 'product-motors')],
 				S,
 				context,
 			}), 'Motorok'),
@@ -32,6 +50,8 @@ export const structure: StructureResolver = (S, context) =>
 				title: 'Vezérlések',
 				filter: 'category == $category',
 				params: { category: 'controls' },
+				createIntent: false,
+				menuItems: [createFromTemplate(S, 'Új vezérlés', 'product-controls')],
 				S,
 				context,
 			}), 'Vezérlések'),

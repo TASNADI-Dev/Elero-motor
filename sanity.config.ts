@@ -2,7 +2,7 @@
 import { defineConfig } from 'sanity';
 import { structureTool } from 'sanity/structure';
 import { schemaTypes } from './src/sanity/schemaTypes';
-import { legalDocumentTypes, structure } from './src/sanity/structure';
+import { legalDocumentTypes, productTemplates, structure } from './src/sanity/structure';
 
 export default defineConfig({
 	name: 'default',
@@ -13,7 +13,11 @@ export default defineConfig({
 	schema: {
 		types: schemaTypes,
 		// The legal documents are single documents that already exist, so they cannot be created from the "+" menu.
-		templates: (templates) => templates.filter((template) => !legalDocumentTypes.includes(template.schemaType)),
+		// The generic product template is replaced by the Motor / Vezérlés ones, which prefill the hidden category.
+		templates: (templates) => [
+			...templates.filter((template) => !legalDocumentTypes.includes(template.schemaType) && template.schemaType !== 'product'),
+			...productTemplates,
+		],
 	},
 	document: {
 		newDocumentOptions: (prev) => prev.filter((option) => !legalDocumentTypes.includes(option.templateId)),

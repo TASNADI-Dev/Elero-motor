@@ -32,7 +32,7 @@ export const product = defineType({
 			name: 'slug',
 			title: 'URL-cím',
 			type: 'slug',
-			description: 'A részletoldal webcímének utolsó szakasza (a mappát a kategória adja). A „Generálás” gomb a terméknévből készíti (ékezetek nélkül).',
+			description: 'A részletoldal webcímének utolsó szakasza (a mappát az adja, hogy a Motorok vagy a Vezérlések listában hoztad létre). A „Generálás” gomb a terméknévből készíti (ékezetek nélkül).',
 			options: { source: 'title', maxLength: 96, slugify },
 			validation: (rule) => rule.required().error('Az URL-cím kitöltése kötelező.'),
 		}),
@@ -41,6 +41,7 @@ export const product = defineType({
 			title: 'Kategória',
 			type: 'string',
 			description: 'Ez dönti el, melyik oldalon jelenik meg a termék (Motorok vagy Vezérlések), és milyen mappában lesz a webcíme (pl. /motorok/terméknév).',
+			// Hidden: set automatically by the "Motor" / "Vezérlés" templates (see productTemplates), so editors never choose it.
 			options: {
 				list: [
 					{ title: 'Motorok', value: 'motors' },
@@ -48,6 +49,7 @@ export const product = defineType({
 				],
 				layout: 'radio',
 			},
+			hidden: true,
 			validation: (rule) => rule.required().error('A kategória kiválasztása kötelező.'),
 		}),
 		defineField({
