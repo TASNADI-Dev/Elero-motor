@@ -2,7 +2,7 @@
 import { defineConfig } from 'sanity';
 import { structureTool } from 'sanity/structure';
 import { schemaTypes } from './src/sanity/schemaTypes';
-import { structure } from './src/sanity/structure';
+import { legalDocumentTypes, structure } from './src/sanity/structure';
 
 export default defineConfig({
 	name: 'default',
@@ -10,5 +10,14 @@ export default defineConfig({
 	projectId: import.meta.env.PUBLIC_SANITY_PROJECT_ID,
 	dataset: import.meta.env.PUBLIC_SANITY_DATASET || 'production',
 	plugins: [structureTool({ structure })],
-	schema: { types: schemaTypes },
+	schema: {
+		types: schemaTypes,
+		// The legal documents are single documents that already exist, so they cannot be created from the "+" menu.
+		templates: (templates) => templates.filter((template) => !legalDocumentTypes.includes(template.schemaType)),
+	},
+	document: {
+		newDocumentOptions: (prev) => prev.filter((option) => !legalDocumentTypes.includes(option.templateId)),
+		actions: (prev, { schemaType }) =>
+			legalDocumentTypes.includes(schemaType) ? prev.filter(({ action }) => action !== 'duplicate' && action !== 'delete') : prev,
+	},
 });

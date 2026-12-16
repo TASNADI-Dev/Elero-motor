@@ -3,6 +3,7 @@ import { asset } from "../utils/assets";
 // Internal style guide: lists every theme color and reusable component. Noindex, not linked anywhere.
 import "../styles/global.css";
 import Badge from "../components/Badge.astro";
+import LegalDocument from "../components/LegalDocument.astro";
 import Button from "../components/Button.astro";
 import CtaBanner from "../components/CtaBanner.astro";
 import Divider from "../components/Divider.astro";
@@ -303,6 +304,25 @@ const buttonSizes = ["large", "small"] as const;
 				<h2 class="font-heading text-3xl">Footer</h2>
 				<div class="mt-8 overflow-hidden rounded-2xl">
 					<Footer />
+				</div>
+			</section>
+			<section class="mt-16">
+				<h2 class="font-heading text-3xl">Legal document</h2>
+				<div class="mt-8 overflow-hidden rounded-2xl">
+					<LegalDocument
+						title="Adatvédelmi tájékoztató"
+						updatedAt="2026-12-16"
+						effectiveFrom="2026-12-16"
+						body={[
+							{ _key: "a", _type: "block", style: "h2", children: [{ _key: "a1", text: "Gyűjtött információk" }] },
+							{ _key: "b", _type: "block", style: "normal", children: [{ _key: "b1", text: "Ezeket az adatokat kezeljük: " }, { _key: "b2", text: "név, e-mail-cím", marks: ["strong"] }, { _key: "b3", text: "." }] },
+							{ _key: "c", _type: "block", style: "normal", listItem: "bullet", children: [{ _key: "c1", text: "Teljes név" }] },
+							{ _key: "d", _type: "block", style: "normal", listItem: "bullet", children: [{ _key: "d1", text: "E-mail-cím" }] },
+							{ _key: "e", _type: "block", style: "h3", children: [{ _key: "e1", text: "Az Ön jogai" }] },
+							{ _key: "f", _type: "block", style: "normal", listItem: "number", children: [{ _key: "f1", text: "Hozzáférés és helyesbítés" }] },
+							{ _key: "g", _type: "block", style: "normal", listItem: "number", children: [{ _key: "g1", text: "Törlés" }] },
+						]}
+					/>
 				</div>
 			</section>
 		</main>

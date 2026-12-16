@@ -8,7 +8,6 @@ export const routes = {
 	references: { path: "/referenciak", title: "Referenciák" },
 	contact: { path: "/kapcsolat", title: "Kapcsolat" },
 	privacy: { path: "/adatvedelmi-tajekoztato", title: "Adatvédelmi tájékoztató" },
-	imprint: { path: "/impresszum", title: "Impresszum" },
 	notFound: { path: "/404", title: "Az oldal nem található" },
 } as const;
 

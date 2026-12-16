@@ -196,3 +196,17 @@ export const getSearchProducts = () =>
 			image
 		}`,
 	);
+
+export type LegalDocument = {
+	title: string;
+	updatedAt: string | null;
+	effectiveFrom: string | null;
+	body: RichTextBlock[] | null;
+};
+
+// A single legal document (currently the privacy policy) from the "Jogi dokumentumok" folder in the Studio.
+export const getLegalDocument = (type: "privacyPolicy") =>
+	sanityClient.fetch<LegalDocument | null>(
+		`*[_type == $type][0]{ title, updatedAt, effectiveFrom, body }`,
+		{ type },
+	);

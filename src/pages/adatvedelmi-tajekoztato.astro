@@ -1,11 +1,17 @@
 ---
 import Base from "../layouts/Base.astro";
+import LegalDocument from "../components/LegalDocument.astro";
+import { getLegalDocument } from "../sanity/queries";
 import { routes } from "../utils/routes";
+
+const document = await getLegalDocument("privacyPolicy");
 ---
 
 <Base
 	title={routes.privacy.title}
 	description="Az elero weboldal adatvédelmi tájékoztatója: milyen adatokat kezelünk, milyen célból és meddig, és hogyan gyakorolhatja adatvédelmi jogait."
 >
-	<main></main>
+	<main>
+		{document?.body && <LegalDocument title={document.title} updatedAt={document.updatedAt} effectiveFrom={document.effectiveFrom} body={document.body} />}
+	</main>
 </Base>
