@@ -4,6 +4,25 @@ import type { RichTextBlock } from "../sanity/queries";
 type Props = { block: RichTextBlock };
 
 const { block } = Astro.props;
+
+const linkClass =
+	"rounded-sm text-primary-hover underline break-words transition-colors hover:text-primary-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none";
+
+// Links are annotations: a span's marks hold the key of a markDef, which carries the href.
+const getHref = (marks: string[] = []) =>
+	marks.map((mark) => block.markDefs?.find((def) => def._key === mark && def._type === "link")?.href).find(Boolean);
 ---
 
-{(block.children ?? []).map((span) => (span.marks?.includes("strong") ? <strong class="font-bold">{span.text}</strong> : span.text))}
+{
+	(block.children ?? []).map((span) => {
+		const href = getHref(span.marks);
+		const content = span.marks?.includes("strong") ? <strong class="font-bold">{span.text}</strong> : span.text;
+		if (!href) return content;
+		const isExternal = /^https?:\/\//.test(href);
+		return (
+			<a href={href} class={linkClass} target={isExternal ? "_blank" : undefined} rel={isExternal ? "noopener noreferrer" : undefined}>
+				{content}
+			</a>
+		);
+	})
+}

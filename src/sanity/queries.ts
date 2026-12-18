@@ -130,13 +130,14 @@ export const getProductsByCategory = (category: "motors" | "controls") =>
 
 type SanityImage = { alt?: string; asset: { _ref: string; _type: "reference" } };
 
-// A block of the shared rich text field: paragraph or subheading ("h3"), optionally a bullet list item, with bold spans.
+// A block of the shared rich text field: paragraph or subheading ("h3"), optionally a bullet list item, with bold and link spans.
 export type RichTextBlock = {
 	_key: string;
 	_type: string;
 	style?: string;
 	listItem?: string;
 	children?: { _key: string; text: string; marks?: string[] }[];
+	markDefs?: { _key: string; _type: string; href?: string }[];
 };
 
 export type ProductSpec = { _key: string; label: string; value: string };
