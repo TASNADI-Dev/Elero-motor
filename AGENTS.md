@@ -27,6 +27,11 @@ Whenever the user refers to the Figma design, the design file is: https://www.fi
 * **Every New Page:** Follow this pattern for every new page, (the page name is Hungarian). The home page uses the descriptive title, not just the brand name.
 * **Dashes:** The page name follows the dash rule above (no em dash `—`).
 
+## Privacy Policy & Contact Form Consent
+
+* **Policy Version:** `privacyPolicyVersion` in `src/pages/kapcsolat.astro` is sent with every contact form submission as proof of which privacy policy the visitor agreed to. Whenever the privacy policy (Adatvédelmi tájékoztató) changes, update this constant (use the policy's date, e.g. `2026-12-18`) and check that the consent texts on the contact form still match the policy, in the same change.
+* **Consent Checkboxes:** All consent checkboxes are unticked by default (opt-in) and decided separately. Never pre-tick one or merge several into one.
+
 ## README
 
 * **Keep The Tech Stack Current:** `README.md` lists the main tech stack (framework, styling, CMS, major libraries such as Swiper). Whenever the tech stack changes (a major tool or library is added, replaced or removed), update the Tech stack section of `README.md` in the same change. Minor dependencies are not listed there.

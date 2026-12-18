@@ -4,6 +4,7 @@ import Base from "../layouts/Base.astro";
 import Badge from "../components/Badge.astro";
 import Button from "../components/Button.astro";
 import Divider from "../components/Divider.astro";
+import FormCheckbox from "../components/FormCheckbox.astro";
 import FormField from "../components/FormField.astro";
 import { routes } from "../utils/routes";
 
@@ -32,6 +33,10 @@ const companyDetails = [
 // Public by design: it can only send submissions to this one form.
 const formEndpoint = "https://api.staticforms.dev/submit";
 const formApiKey = "sf_0ee75028e2140ed4117a2d46";
+
+// Version of the privacy policy the consent texts below refer to. Sent with every submission as proof of what the visitor agreed to.
+// Update it (and the consent texts if needed) whenever the privacy policy changes.
+const privacyPolicyVersion = "2026-12-18";
 ---
 
 <Base
@@ -138,10 +143,21 @@ const formApiKey = "sf_0ee75028e2140ed4117a2d46";
 						class="flex flex-col gap-6 rounded-[28px] bg-surface-muted p-12 max-sm:p-6"
 					>
 						<input type="hidden" name="apiKey" value={formApiKey} />
-						<input type="hidden" name="subject" value="Új ajánlatkérés a weboldalról" />
+						<input type="hidden" name="Adatvédelmi tájékoztató verziója" value={privacyPolicyVersion} />
+						<input type="hidden" name="subject" value="Új űrlapkitöltés a weboldalról" />
 						<div class="absolute -left-[9999px]" aria-hidden="true">
 							<input type="text" name="honeypot" tabindex="-1" autocomplete="off" />
 						</div>
+
+						<p class="text-[0.9375rem]/6 text-text-body">
+							Kérjük, adja meg teljes nevét, e-mail-címét és üzenetét. Ha visszahívást is kér, adja meg telefonszámát. Az űrlapot a Static Forms
+							dolgozza fel, ami EGT-n kívüli adattovábbítással jár. A részleteket az <a
+								href={routes.privacy.path}
+								target="_blank"
+								rel="noopener"
+								class="text-primary-hover underline">Adatvédelmi tájékoztató</a
+							> 6–7. pontja tartalmazza.
+						</p>
 
 						<FormField id="name" name="Teljes név" label="Teljes név" placeholder="Kovács Anna" autocomplete="name" required />
 						<FormField
@@ -163,34 +179,44 @@ const formApiKey = "sf_0ee75028e2140ed4117a2d46";
 							autocomplete="tel"
 							help="Ha telefonon egyszerűbb, visszahívjuk."
 						/>
+						<FormField
+							type="select"
+							id="purpose"
+							name="A megkeresés célja"
+							label="A megkeresés célja"
+							options={[
+								{ value: "Általános érdeklődés", label: "Általános érdeklődés" },
+								{ value: "Ajánlatkérés", label: "Ajánlatkérés" },
+							]}
+							required
+						/>
 						<FormField type="textarea" id="message" name="Miben segíthetünk?" label="Miben segíthetünk?" required />
 
-						<div class="flex items-start gap-3">
-							<span class="relative inline-flex size-6 shrink-0">
-								<input
-									id="privacy"
-									name="Adatkezelési tájékoztató"
-									value="Elfogadva"
-									type="checkbox"
-									required
-									class="peer size-6 cursor-pointer appearance-none rounded-[6px] border-[1.5px] border-border-inverse bg-surface transition-[background-color,border-color,box-shadow] duration-200 checked:border-primary checked:bg-primary focus-visible:shadow-[0_0_0_2px_var(--color-surface),0_0_0_5px_var(--color-primary)] focus-visible:outline-none motion-reduce:transition-none"
-								/>
-								<svg
-									viewBox="0 0 24 24"
-									fill="none"
-									stroke="currentColor"
-									stroke-width="2.5"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									aria-hidden="true"
-									class="pointer-events-none absolute inset-0 size-6 text-text-inverse opacity-0 peer-checked:opacity-100"
-								>
-									<path d="M6.5 12.5l3.5 3.5 7.5-8"></path>
-								</svg>
+						<FormCheckbox id="consent" name="Hozzájárulás" required>
+							<span data-consent-text="Általános érdeklődés">
+								Hozzájárulok, hogy a SMART-Home.hu Zrt. nevemet, e-mail-címemet, üzenetemet és az általam megadott telefonszámot kérdésem
+								megválaszolásához az egyeztetés lezárásáig, legfeljebb a visszavonásig kezelje.
 							</span>
-							<label for="privacy" class="cursor-pointer text-[0.9375rem]/6 text-text-body">
-								Elolvastam és elfogadom az <a href={routes.privacy.path} class="text-primary-hover underline">Adatvédelmi tájékoztatót</a>.
-							</label>
+							<span data-consent-text="Ajánlatkérés" hidden>
+								Hozzájárulok, hogy a SMART-Home.hu Zrt. nevemet, elérhetőségemet és üzenetemet ajánlat készítése, igényeim egyeztetése és az ajánlat
+								megküldése céljából az egyeztetés lezárásáig, legfeljebb a visszavonásig kezelje.
+							</span>
+						</FormCheckbox>
+
+						<div class="flex flex-col gap-4">
+							<FormCheckbox id="marketing-email" name="Hozzájárulás: e-mailes reklám">
+								Az <a href={routes.privacy.path} target="_blank" rel="noopener">adatvédelmi tájékoztató</a> ismeretében önként hozzájárulok, hogy a
+								SMART-Home.hu Zrt. nevemet és e-mail-címemet kezelje, és saját okosotthon-megoldásairól, akcióiról e-mailben reklámot küldjön nekem.
+							</FormCheckbox>
+							<FormCheckbox id="marketing-phone" name="Hozzájárulás: telefonos reklám" data-consent-phone disabled>
+								Az <a href={routes.privacy.path} target="_blank" rel="noopener">adatvédelmi tájékoztató</a> ismeretében önként hozzájárulok, hogy a
+								SMART-Home.hu Zrt. nevemet és telefonszámomat kezelje, és munkatársa a társaság okosotthon-megoldásairól és akcióiról telefonon reklámcéllal
+								felhívjon.
+							</FormCheckbox>
+							<p class="text-[0.875rem]/5 text-text-muted">
+								Hozzájárulásomat bármikor díjmentesen visszavonhatom az info@smart-home.hu címen vagy postán (1044 Budapest, Megyeri út 186.). A reklámok
+								ellen bármikor tiltakozhatok.
+							</p>
 						</div>
 
 						<p data-contact-error hidden role="alert" class="text-[0.9375rem]/6 font-medium text-danger">
@@ -207,8 +233,6 @@ const formApiKey = "sf_0ee75028e2140ed4117a2d46";
 							></span>
 							<span data-contact-status role="status" class="sr-only"></span>
 						</div>
-
-						<p class="text-[0.875rem]/5 text-text-muted">A választ e-mailben küldjük. Adatait csak az ajánlathoz használjuk.</p>
 					</form>
 
 					<div
@@ -234,6 +258,7 @@ const formApiKey = "sf_0ee75028e2140ed4117a2d46";
 	</main>
 
 	<script>
+		import "../scripts/contact-consent";
 		import "../scripts/contact-form";
 	</script>
 </Base>
