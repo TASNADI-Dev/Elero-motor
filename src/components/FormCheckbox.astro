@@ -39,5 +39,6 @@ const { id, name, value = "Igen", required = false, disabled = false, class: cla
 	</span>
 	<label for={id} class="cursor-pointer text-[0.9375rem]/6 text-text-body [&_a]:text-primary-hover [&_a]:underline">
 		<slot />
+		{required && <span class="ml-1 text-danger" aria-hidden="true">*</span>}
 	</label>
 </div>
